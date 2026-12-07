@@ -224,6 +224,48 @@ final class HomeConstant
 
     public const LABEL_SLIM_TITLE = 'Societies & leaders';
 
+    public const LABEL_BAND_TITLE = 'The campus, counted.';
+
+    public const LABEL_FOOTER_PRODUCT = 'Product';
+
+    public const LABEL_FOOTER_CAMPUS = 'Campus';
+
+    public const LABEL_FOOTER_SUPPORT = 'Support';
+
+    public const LABEL_FOOTER_LANGUAGE = 'Language';
+
+    public const LABEL_FOOTER_OFFLINE = 'Offline page';
+
+    public const LABEL_FOOTER_SCHEDULE = 'My schedule';
+
+    public const LABEL_FAQ_KICKER = 'Questions';
+
+    public const LABEL_FAQ_TITLE = 'Before you book.';
+
+    public const LABEL_CTA_TITLE = 'Your campus night is one tap away.';
+
+    public const LABEL_CTA_BODY = 'Browse approved events, claim a seat, and walk in with a pass that cannot be screenshotted.';
+
+    public const LABEL_FAQ_REGISTRATION_Q = 'How do I register for an event?';
+
+    public const LABEL_FAQ_REGISTRATION_A = 'Open any approved event, pick Register, and your seat is claimed instantly. You will see a confirmation and the event appears in your dashboard.';
+
+    public const LABEL_FAQ_WAITLIST_Q = 'What happens when an event is full?';
+
+    public const LABEL_FAQ_WAITLIST_A = 'You join the waitlist automatically. When a seat frees up, the next person on the list is offered it — no refreshing needed.';
+
+    public const LABEL_FAQ_QR_Q = 'Why does my QR pass keep changing?';
+
+    public const LABEL_FAQ_QR_A = 'The pass rotates on a timer so a screenshot cannot be shared at the gate. Just open your ticket when you arrive — it always shows the current code.';
+
+    public const LABEL_FAQ_CERT_Q = 'How do certificates work?';
+
+    public const LABEL_FAQ_CERT_A = 'Check in at the door and attendance becomes a certificate you can download as a PDF. Anyone can verify it on the Verify Certificate page.';
+
+    public const LABEL_FAQ_URDU_Q = 'Is EventSphere available in Urdu?';
+
+    public const LABEL_FAQ_URDU_A = 'Yes. Switch the language in the navigation and the whole interface — including dates and right-to-left layout — switches to Urdu instantly.';
+
     /**
      * @return list<array{id: string, label: string, desc: string, bullets: list<string>, cta: string, ctaRoute: string}>
      */
@@ -254,6 +296,20 @@ final class HomeConstant
                 'cta' => self::LABEL_ROLE_ADMIN_CTA,
                 'ctaRoute' => RouteConstant::DASHBOARD,
             ],
+        ];
+    }
+
+    /**
+     * @return list<array{question: string, answer: string}>
+     */
+    public static function faq(): array
+    {
+        return [
+            ['question' => self::LABEL_FAQ_REGISTRATION_Q, 'answer' => self::LABEL_FAQ_REGISTRATION_A],
+            ['question' => self::LABEL_FAQ_WAITLIST_Q, 'answer' => self::LABEL_FAQ_WAITLIST_A],
+            ['question' => self::LABEL_FAQ_QR_Q, 'answer' => self::LABEL_FAQ_QR_A],
+            ['question' => self::LABEL_FAQ_CERT_Q, 'answer' => self::LABEL_FAQ_CERT_A],
+            ['question' => self::LABEL_FAQ_URDU_Q, 'answer' => self::LABEL_FAQ_URDU_A],
         ];
     }
 

@@ -18,6 +18,8 @@ final class RouteConstant
 
     public const EVENTS_SHARE_IMAGE = 'events.share-image';
 
+    public const SHARE_HOME = 'share.home';
+
     public const EVENTS_RECAP_IMAGE = 'events.recap-image';
 
     public const OFFLINE = 'offline';

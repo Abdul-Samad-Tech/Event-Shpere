@@ -14,10 +14,10 @@
 
 <span {{ $attributes->class(['es-brand-logo-wrap']) }}>
     <img
-        src="{{ asset(\App\Constants\BrandConstant::LOGO_PATH) }}"
+        src="{{ asset(\App\Constants\BrandConstant::LOGO_WEBP_PATH) }}"
         alt="{{ \App\Constants\BrandConstant::LOGO_ALT }}"
-        width="1024"
-        height="558"
+        width="{{ \App\Constants\BrandConstant::LOGO_WIDTH }}"
+        height="{{ \App\Constants\BrandConstant::LOGO_HEIGHT }}"
         loading="eager"
         decoding="async"
         fetchpriority="high"

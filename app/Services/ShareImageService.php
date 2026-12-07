@@ -29,6 +29,28 @@ class ShareImageService
         );
     }
 
+    public function homeMeta(): ShareMeta
+    {
+        return new ShareMeta(
+            title: AppConstant::APP_NAME.' — '.AppConstant::FOOTER_TAGLINE,
+            description: AppConstant::META_DESCRIPTION,
+            url: route(RouteConstant::HOME),
+            image: route(RouteConstant::SHARE_HOME),
+        );
+    }
+
+    public function homeAbsolutePath(): string
+    {
+        $relative = ShareConstant::DIRECTORY.'/home.png';
+        $disk = Storage::disk('public');
+
+        if (! $disk->exists($relative)) {
+            $disk->put($relative, $this->homePng());
+        }
+
+        return $disk->path($relative);
+    }
+
     public function absolutePath(Event $event): string
     {
         $relative = ShareConstant::DIRECTORY.'/'.$event->slug.'-'.$this->signature($event).'.png';
@@ -125,6 +147,37 @@ class ShareImageService
         $when = DisplayTime::format($event->start_at, 'M j, Y · g:i A');
         imagettftext($image, 26, 0, 72, 520, $mist, $regular, $when);
         imagettftext($image, 26, 0, 72, 568, $mist, $regular, Str::limit((string) $event->venue, 42, ''));
+
+        return $this->encode($image);
+    }
+
+    private function homePng(): string
+    {
+        [$image, $navy, $teal, $coral, $white, $mist, $bold, $regular] = $this->canvas();
+
+        imagefilledrectangle($image, 0, 0, ShareConstant::WIDTH, ShareConstant::HEIGHT, $navy);
+        imagefilledrectangle($image, 0, 0, 28, ShareConstant::HEIGHT, $coral);
+        imagefilledrectangle($image, 860, 0, ShareConstant::WIDTH, ShareConstant::HEIGHT, $teal);
+
+        imagettftext($image, 22, 0, 72, 110, $coral, $bold, ShareConstant::LABEL_BRAND);
+
+        $lines = $this->wrap(AppConstant::FOOTER_TAGLINE, 56, $bold, 760);
+        $cursor = 230;
+
+        foreach ($lines as $line) {
+            imagettftext($image, 56, 0, 72, $cursor, $white, $bold, $line);
+            $cursor += 72;
+        }
+
+        $sub = $this->wrap(AppConstant::META_DESCRIPTION, 24, $regular, 700);
+        $cursor += 30;
+
+        foreach (array_slice($sub, 0, 3) as $line) {
+            imagettftext($image, 24, 0, 72, $cursor, $mist, $regular, $line);
+            $cursor += 36;
+        }
+
+        imagettftext($image, 20, 0, 72, ShareConstant::HEIGHT - 72, $coral, $bold, ShareConstant::LABEL_BRAND);
 
         return $this->encode($image);
     }

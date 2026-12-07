@@ -43,7 +43,7 @@
         font-weight: 700;
         letter-spacing: 0.2em;
         text-transform: uppercase;
-        color: #e85d4c;
+        color: var(--es-accent-text, #af3426);
     }
 
     .es-title {

@@ -1,6 +1,7 @@
 import { loadMotion } from './load';
 import { motionPreset } from './presets';
 import { prefersReducedMotion } from './reduced';
+import { whenNear } from './reveal';
 
 export const registerStagger = (Alpine) => {
     Alpine.directive('stagger', (el, _binding, { cleanup }) => {
@@ -64,26 +65,29 @@ export const registerStagger = (Alpine) => {
         });
         observer.observe(el, { childList: true });
 
-        loadMotion().then((api) => {
-            if (cancelled || !el.isConnected) {
-                return;
-            }
-
-            motion = api;
-            stop = api.inView(el, () => {
-                seen = true;
-                play([...el.children]);
-            }, { margin: '0px 0px -8% 0px' });
-        }).catch(() => {
-            [...el.children].forEach((node) => {
-                if (node.nodeType === 1) {
-                    node.style.opacity = '';
+        const unobserve = whenNear(el, () => {
+            loadMotion().then((api) => {
+                if (cancelled || !el.isConnected) {
+                    return;
                 }
+
+                motion = api;
+                stop = api.inView(el, () => {
+                    seen = true;
+                    play([...el.children]);
+                }, { margin: '0px 0px -8% 0px' });
+            }).catch(() => {
+                [...el.children].forEach((node) => {
+                    if (node.nodeType === 1) {
+                        node.style.opacity = '';
+                    }
+                });
             });
         });
 
         cleanup(() => {
             cancelled = true;
+            unobserve();
             observer.disconnect();
             stop();
             [...el.children].forEach((node) => {

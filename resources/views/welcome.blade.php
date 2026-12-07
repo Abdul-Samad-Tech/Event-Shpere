@@ -4,7 +4,11 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <title>{{ \App\Constants\AppConstant::APP_NAME }}</title>
-        <meta name="description" content="{{ \App\Constants\AppConstant::META_DESCRIPTION }}">
+        <meta name="description" content="{{ $shareMeta?->description ?? \App\Constants\AppConstant::META_DESCRIPTION }}">
+        <link rel="canonical" href="{{ route(\App\Constants\RouteConstant::HOME) }}">
+        @isset($shareMeta)
+            @include('partials.share-meta', ['shareMeta' => $shareMeta])
+        @endisset
         <x-ui.brand-head />
         <script>
             try {
@@ -24,10 +28,10 @@
         >
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,560;9..144,650&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-        <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,560;9..144,650&display=swap" rel="stylesheet"></noscript>
+        <link rel="preload" as="font" type="font/woff2" href="{{ asset('fonts/dm-sans-latin.woff2') }}" crossorigin>
+        <link rel="preload" as="font" type="font/woff2" href="{{ asset('fonts/fraunces-latin.woff2') }}" crossorigin>
         @include('partials.locale-font')
-        @vite(['resources/css/app.css', 'resources/js/welcome.js'])
+        @vite(['resources/css/landing.css', 'resources/js/welcome.js'])
     </head>
     <body class="es-tab-pad bg-surface-base font-sans text-slate-800 antialiased dark:bg-navy-900 dark:text-teal-50">
         <a
@@ -265,19 +269,68 @@
 
         <footer class="es-home-footer">
             <div class="es-home-footer-row">
-                <div>
+                <div class="es-home-footer-brand">
                     <a href="{{ route(\App\Constants\RouteConstant::HOME) }}" class="inline-flex" aria-label="{{ \App\Constants\BrandConstant::LOGO_ALT }}">
                         <x-ui.brand-logo :variant="\App\Constants\BrandConstant::VARIANT_FOOTER" />
                     </a>
-                    <p class="mt-2 text-sm text-slate-700 dark:text-slate-300">&copy; {{ now()->year }} {{ __(\App\Constants\AppConstant::FOOTER_TAGLINE) }}</p>
+                    <p class="mt-2 text-sm text-slate-700 dark:text-slate-300">&copy; {{ now()->year }} {{ __(
+                        \App\Constants\AppConstant::FOOTER_TAGLINE
+                    ) }}</p>
                 </div>
-                <nav class="es-home-footer-nav" aria-label="{{ __(\App\Constants\UiConstant::LABEL_NAV_FOOTER) }}">
-                    <a href="{{ route(\App\Constants\RouteConstant::EVENTS_INDEX) }}">{{ __(\App\Constants\UiConstant::LABEL_EVENTS) }}</a>
-                    <a href="#{{ \App\Constants\HomeConstant::ANCHOR_ABOUT }}">{{ __(\App\Constants\UiConstant::LABEL_ABOUT) }}</a>
-                    <a href="{{ route(\App\Constants\RouteConstant::LEADERBOARD) }}">{{ __(\App\Constants\UiConstant::LABEL_LEADERBOARD) }}</a>
-                    <a href="{{ route(\App\Constants\RouteConstant::CERTIFICATES_VERIFY) }}">{{ __(\App\Constants\UiConstant::LABEL_VERIFY_CERTIFICATE) }}</a>
-                    <a href="{{ route(\App\Constants\RouteConstant::CONTACT) }}">{{ __(\App\Constants\UiConstant::LABEL_CONTACT) }}</a>
+                <nav class="es-home-footer-col" aria-label="{{ __(
+                    \App\Constants\HomeConstant::LABEL_FOOTER_PRODUCT
+                ) }}">
+                    <h2 class="es-home-footer-heading">{{ __(
+                        \App\Constants\HomeConstant::LABEL_FOOTER_PRODUCT
+                    ) }}</h2>
+                    <a href="{{ route(\App\Constants\RouteConstant::EVENTS_INDEX) }}">{{ __(
+                        \App\Constants\UiConstant::LABEL_EVENTS
+                    ) }}</a>
+                    <a href="{{ route(\App\Constants\RouteConstant::EVENTS_CREATE) }}">{{ __(
+                        \App\Constants\UiConstant::LABEL_CREATE_EVENT
+                    ) }}</a>
+                    <a href="{{ route(\App\Constants\RouteConstant::LEADERBOARD) }}">{{ __(
+                        \App\Constants\UiConstant::LABEL_LEADERBOARD
+                    ) }}</a>
                 </nav>
+                <nav class="es-home-footer-col" aria-label="{{ __(
+                    \App\Constants\HomeConstant::LABEL_FOOTER_CAMPUS
+                ) }}">
+                    <h2 class="es-home-footer-heading">{{ __(
+                        \App\Constants\HomeConstant::LABEL_FOOTER_CAMPUS
+                    ) }}</h2>
+                    <a href="#{{ \App\Constants\HomeConstant::ANCHOR_ABOUT }}">{{ __(
+                        \App\Constants\UiConstant::LABEL_ABOUT
+                    ) }}</a>
+                    <a href="{{ route(\App\Constants\RouteConstant::CONTACT) }}">{{ __(
+                        \App\Constants\UiConstant::LABEL_CONTACT
+                    ) }}</a>
+                    <a href="{{ route(\App\Constants\RouteConstant::DASHBOARD) }}">{{ __(
+                        \App\Constants\UiConstant::LABEL_DASHBOARD
+                    ) }}</a>
+                </nav>
+                <nav class="es-home-footer-col" aria-label="{{ __(
+                    \App\Constants\HomeConstant::LABEL_FOOTER_SUPPORT
+                ) }}">
+                    <h2 class="es-home-footer-heading">{{ __(
+                        \App\Constants\HomeConstant::LABEL_FOOTER_SUPPORT
+                    ) }}</h2>
+                    <a href="{{ route(\App\Constants\RouteConstant::CERTIFICATES_VERIFY) }}">{{ __(
+                        \App\Constants\UiConstant::LABEL_VERIFY_CERTIFICATE
+                    ) }}</a>
+                    <a href="{{ route(\App\Constants\RouteConstant::SCHEDULE) }}">{{ __(
+                        \App\Constants\HomeConstant::LABEL_FOOTER_SCHEDULE
+                    ) }}</a>
+                    <a href="{{ route(\App\Constants\RouteConstant::OFFLINE) }}">{{ __(
+                        \App\Constants\HomeConstant::LABEL_FOOTER_OFFLINE
+                    ) }}</a>
+                </nav>
+                <div class="es-home-footer-col">
+                    <h2 class="es-home-footer-heading">{{ __(
+                        \App\Constants\HomeConstant::LABEL_FOOTER_LANGUAGE
+                    ) }}</h2>
+                    <x-ui.locale-switcher />
+                </div>
             </div>
         </footer>
     </body>

@@ -3,9 +3,11 @@ import { bootLiquidGlass } from './ui/liquid-glass';
 import { bootShellChrome } from './ui/shell-chrome';
 import { bootHeroScene } from './welcome/hero-scene';
 import { registerBentoSpotlight } from './ui/bento-spotlight';
+import { bootHowProgress } from './welcome/how-progress';
 
 bootLiquidGlass();
 bootShellChrome();
+bootHowProgress();
 
 const bootAlpine = async () => {
     const [{ default: Alpine }, { createNumberTicker }, { registerReveal }, { registerStagger }, { registerTactile }, { registerTilt }, { createEventRail, createVoiceRail }] = await Promise.all([
@@ -44,8 +46,18 @@ const whenReady = (fn) => {
     fn();
 };
 
+const scheduleIdle = (fn, timeout = 1200) => {
+    if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(fn, { timeout });
+
+        return;
+    }
+
+    window.setTimeout(fn, 200);
+};
+
 whenReady(() => {
-    bootAlpine().catch(() => {});
+    scheduleIdle(() => bootAlpine().catch(() => {}));
 });
 
 const scheduleHero = (fn) => {

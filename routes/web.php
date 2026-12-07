@@ -11,6 +11,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EventBookmarkController;
 use App\Http\Controllers\EventDayController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\HomeShareImageController;
 use App\Http\Controllers\LegacyCertificateVerifyController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\RecapImageController;
@@ -62,6 +63,9 @@ Route::middleware(['auth', 'role:'.RoleConstant::ROLE_ORGANIZER.'|'.RoleConstant
     Route::get('/organizer/events/{event:slug}/attendance.xlsx', AttendanceExportController::class)
         ->name(RouteConstant::EVENTS_ATTENDANCE_EXPORT);
 });
+
+Route::get('/share/home.png', HomeShareImageController::class)
+    ->name(RouteConstant::SHARE_HOME);
 
 Route::get('/events/{event:slug}/share.png', ShareImageController::class)
     ->name(RouteConstant::EVENTS_SHARE_IMAGE);

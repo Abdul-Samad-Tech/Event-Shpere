@@ -6,9 +6,11 @@ use App\Constants\HomeConstant;
 use App\Constants\LocaleConstant;
 use App\Constants\RouteConstant;
 use App\Models\Event;
+use App\Models\Feedback;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
 use Tests\TestCase;
 
 class LandingSectionsTest extends TestCase
@@ -103,6 +105,69 @@ class LandingSectionsTest extends TestCase
         $this->actingAs($user)
             ->post(route(RouteConstant::EVENTS_BOOKMARK, $event))
             ->assertNotFound();
+    }
+
+    public function test_home_renders_stats_band_faq_cta_and_footer_columns(): void
+    {
+        $this->get(route(RouteConstant::HOME))
+            ->assertOk()
+            ->assertSee('es-home-band', false)
+            ->assertSee('es-band-stat', false)
+            ->assertSee('es-how-line-fill', false)
+            ->assertSee('es-faq-list', false)
+            ->assertSee('es-cta-card', false)
+            ->assertSee('es-home-footer-col', false)
+            ->assertSee(__(HomeConstant::LABEL_BAND_TITLE), false)
+            ->assertSee(__(HomeConstant::LABEL_FAQ_TITLE), false)
+            ->assertSee(__(HomeConstant::LABEL_CTA_TITLE), false);
+    }
+
+    public function test_faq_uses_details_elements_and_emits_faqpage_jsonld(): void
+    {
+        $html = $this->get(route(RouteConstant::HOME))->assertOk()->getContent();
+
+        $this->assertSame(5, substr_count($html, '<details class="es-faq-item"'));
+        $this->assertSame(5, substr_count($html, '<summary class="es-faq-q"'));
+        $this->assertStringContainsString('"@type":"FAQPage"', $html);
+        $this->assertStringContainsString('"@type":"Question"', $html);
+    }
+
+    public function test_home_emits_open_graph_twitter_and_canonical_tags(): void
+    {
+        $this->get(route(RouteConstant::HOME))
+            ->assertOk()
+            ->assertSee('rel="canonical"', false)
+            ->assertSee('property="og:title"', false)
+            ->assertSee('property="og:image"', false)
+            ->assertSee('name="twitter:card"', false)
+            ->assertSee(route(RouteConstant::SHARE_HOME), false);
+    }
+
+    public function test_home_share_image_is_served_as_png(): void
+    {
+        $this->get(route(RouteConstant::SHARE_HOME))
+            ->assertOk()
+            ->assertHeader('Content-Type', 'image/png');
+    }
+
+    public function test_testimonials_rail_renders_feedback_when_present(): void
+    {
+        $user = User::factory()->participant()->create();
+        $event = Event::factory()->approved()->create();
+
+        Feedback::create([
+            'user_id' => $user->id,
+            'event_id' => $event->id,
+            'rating' => 5,
+            'comment' => 'Best event this semester.',
+        ]);
+
+        Cache::forget(HomeConstant::CACHE_KEY);
+
+        $this->get(route(RouteConstant::HOME))
+            ->assertOk()
+            ->assertSee('es-home-voices', false)
+            ->assertSee('Best event this semester.', false);
     }
 
     public function test_urdu_landing_translates_new_sections(): void

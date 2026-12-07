@@ -20,6 +20,7 @@ body {
     --es-coral: #e85d4c;
     --es-coral-strong: #d14332;
     --es-coral-deep: #af3426;
+    --es-accent-text: #af3426;
     --es-ink: #0f172a;
     --es-muted: #475569;
     --es-line: rgba(11, 61, 74, 0.1);
@@ -117,6 +118,7 @@ body {
     --es-press-inset: inset 0 3px 6px rgba(0, 0, 0, 0.45);
     --es-ink: #f1f5f9;
     --es-muted: #cbd5e1;
+    --es-accent-text: #e85d4c;
 }
 
 @media (max-width: 767px) {
