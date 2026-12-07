@@ -116,6 +116,9 @@
                     </div>
 
                     <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
+                        @auth
+                            <livewire:notifications.notification-center />
+                        @endauth
                         <x-ui.locale-switcher class="hidden sm:inline-flex" />
                         <button
                             type="button"
@@ -216,6 +219,9 @@
                         <a href="{{ route(\App\Constants\RouteConstant::HOME) }}#{{ \App\Constants\HomeConstant::ANCHOR_ABOUT }}" class="es-nav-link relative rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-teal-50 dark:hover:bg-slate-900">{{ __(\App\Constants\UiConstant::LABEL_ABOUT) }}</a>
                         <a href="{{ route(\App\Constants\RouteConstant::LEADERBOARD) }}" class="es-nav-link relative rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-teal-50 dark:hover:bg-slate-900" wire:navigate>{{ __(\App\Constants\UiConstant::LABEL_LEADERBOARD) }}</a>
                         @auth
+                            <div class="px-3 py-2">
+                                <livewire:notifications.notification-center />
+                            </div>
                             <a href="{{ route(\App\Constants\RouteConstant::DASHBOARD) }}" class="es-nav-link relative inline-flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-teal-50 dark:hover:bg-slate-900" wire:navigate>
                                 <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 8.25V6zM13.5 6A2.25 2.25 0 0115.75 3.75H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 018.25 20.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>
                                 {{ __(\App\Constants\UiConstant::LABEL_DASHBOARD) }}

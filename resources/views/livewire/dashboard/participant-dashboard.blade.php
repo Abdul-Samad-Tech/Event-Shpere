@@ -10,6 +10,30 @@
     @endif
 
     <div class="es-bento es-dashboard-bento" x-stagger>
+        <x-ui.bento-card class="p-5" data-tour="checklist">
+            <div class="flex items-center gap-4">
+                <x-ui.progress-ring
+                    :percent="$checklist['percent']"
+                    :label="__($checklist['done'] === $checklist['total'] ? \App\Constants\DashboardConstant::LABEL_PROFILE_COMPLETE : \App\Constants\DashboardConstant::LABEL_PROFILE_PROGRESS)"
+                />
+                <div class="min-w-0">
+                    <h2 class="es-section-title">{{ __($checklist['done'] === $checklist['total'] ? \App\Constants\DashboardConstant::LABEL_PROFILE_COMPLETE : \App\Constants\DashboardConstant::LABEL_PROFILE_CHECKLIST) }}</h2>
+                    <p class="mt-0.5 text-sm text-slate-500">{{ $checklist['done'] }}/{{ $checklist['total'] }}</p>
+                </div>
+            </div>
+            <ul class="es-checklist mt-4">
+                @foreach ($checklist['items'] as $item)
+                    <li @class(['es-checklist-item', 'is-done' => $item['done']])>
+                        <span class="es-checklist-mark" aria-hidden="true">{{ $item['done'] ? '✓' : '' }}</span>
+                        @if ($item['done'])
+                            <span>{{ __($item['label']) }}</span>
+                        @else
+                            <a href="{{ $item['href'] }}" wire:navigate class="underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2">{{ __($item['label']) }}</a>
+                        @endif
+                    </li>
+                @endforeach
+            </ul>
+        </x-ui.bento-card>
         <x-ui.bento-card span="wide" size="hero" class="es-dashboard-hero p-5" id="{{ \App\Constants\GestureConstant::ANCHOR_PASS }}">
             <p class="es-kicker">{{ __(\App\Constants\DashboardConstant::LABEL_NEXT_EVENT) }}</p>
             @if ($nextPass?->event)
@@ -294,6 +318,7 @@
                     :description="__(\App\Constants\DashboardConstant::LABEL_NO_REGISTRATIONS_HELP)"
                     :cta-href="route(\App\Constants\RouteConstant::EVENTS_INDEX)"
                     :cta-label="__(\App\Constants\DashboardConstant::LABEL_BROWSE_EVENTS)"
+                    illustration="ticket"
                 />
             @endforelse
         </div>

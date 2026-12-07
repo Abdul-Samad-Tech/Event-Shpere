@@ -193,16 +193,22 @@ class BrowseEvents extends Component
             return;
         }
 
-        $approved = Event::query()
+        $event = Event::query()
             ->whereKey($eventId)
             ->where('status', EventStatus::Approved)
-            ->exists();
+            ->first();
 
-        if (! $approved) {
+        if (! $event instanceof Event) {
             return;
         }
 
-        $user->bookmarkedEvents()->toggle([$eventId]);
+        $user->bookmarkedEvents()->toggle([$event->id]);
+
+        $stillSaved = $user->bookmarkedEvents()->whereKey($event->id)->exists();
+
+        if (! $stillSaved) {
+            $this->dispatch('es-bookmark-removed', eventId: $event->id, title: $event->title);
+        }
     }
 
     public function bookmark(int $eventId): void

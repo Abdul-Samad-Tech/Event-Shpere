@@ -58,6 +58,8 @@ final class UiConstant
 
     public const LABEL_LOGOUT = 'Log out';
 
+    public const LABEL_UNDO = 'Undo';
+
     public const LABEL_LOGOUT_LEDE = 'Sign out to switch to another campus account.';
 
     public const LABEL_FEEDBACK = 'Event feedback';

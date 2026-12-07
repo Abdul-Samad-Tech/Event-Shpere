@@ -56,6 +56,10 @@ final class SessionConstant
 
     public const LABEL_DAY_EMPTY = 'Nothing on this day yet.';
 
+    public const LABEL_SCHEDULE_EMPTY_TITLE = 'Your schedule is empty';
+
+    public const LABEL_SCHEDULE_EMPTY_HELP = 'Sessions you add from event agendas will appear here.';
+
     public const LABEL_EXPORT = 'Download .ics';
 
     public const LABEL_PREVIOUS_DAY = 'Previous day';

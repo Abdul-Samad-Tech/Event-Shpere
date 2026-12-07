@@ -13,13 +13,18 @@
     'ctaHref' => null,
     'ctaLabel' => null,
     'reveal' => true,
+    'illustration' => null,
 ])
 
 <div
     {{ $attributes->merge(['class' => 'es-empty']) }}
     @if ($reveal) x-reveal @endif
 >
-    @if (isset($icon) && filled(trim((string) $icon)))
+    @if ($illustration)
+        <div class="mx-auto mb-4 flex justify-center text-teal-800 dark:text-teal-200">
+            <x-ui.empty-illustration :variant="$illustration" class="h-24 w-32" />
+        </div>
+    @elseif (isset($icon) && filled(trim((string) $icon)))
         <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-es-sm bg-teal-900 text-teal-50 shadow-es-sm dark:bg-teal-800">
             {{ $icon }}
         </div>

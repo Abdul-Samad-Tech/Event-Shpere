@@ -124,6 +124,8 @@ final class BrowseConstant
 
     public const LABEL_SAVED = 'Saved';
 
+    public const LABEL_BOOKMARK_REMOVED = 'Bookmark removed';
+
     public const LABEL_UPDATING = 'Updating…';
 
     public const LABEL_SEARCH_HINT = 'Press / to search';

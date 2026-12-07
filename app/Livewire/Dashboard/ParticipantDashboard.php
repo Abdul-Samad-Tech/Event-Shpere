@@ -19,6 +19,7 @@ use App\Services\EventLocationService;
 use App\Services\EventScheduleService;
 use App\Services\GamificationService;
 use App\Services\OnboardingService;
+use App\Services\ProfileChecklistService;
 use App\Services\QrCodeService;
 use App\Services\QuestService;
 use App\Services\RecommendationService;
@@ -129,6 +130,7 @@ class ParticipantDashboard extends Component
         EventDayService $eventDayService,
         QuestService $questService,
         EventScheduleService $schedule,
+        ProfileChecklistService $profileChecklist,
     ): View {
         /** @var Collection<int, EventRegistration> $registrations */
         $registrations = EventRegistration::query()
@@ -198,6 +200,7 @@ class ParticipantDashboard extends Component
             'followedEvents' => $societyFollowService->upcomingFor($this->user),
             'followsSocieties' => $this->user->followedSocieties()->exists(),
             'teamCards' => $this->teamCards($teams, $qrCodeService),
+            'checklist' => $profileChecklist->for($this->user),
         ]);
     }
 

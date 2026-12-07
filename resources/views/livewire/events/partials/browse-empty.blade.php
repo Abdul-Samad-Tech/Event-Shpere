@@ -3,6 +3,7 @@
     :description="$hasFilters ? __(\App\Constants\BrowseConstant::LABEL_EMPTY_FILTERS_HELP) : __(\App\Constants\BrowseConstant::LABEL_EMPTY_NONE_HELP)"
     :cta-href="$hasFilters ? null : $emptyCtaHref"
     :cta-label="$hasFilters ? null : $emptyCtaLabel"
+    :illustration="$hasFilters ? null : 'search'"
 >
     <x-slot:icon>
         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">

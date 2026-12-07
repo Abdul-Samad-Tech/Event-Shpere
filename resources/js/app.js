@@ -68,16 +68,34 @@ const flashCheckIn = async (ok) => {
 
 window.esToast = async (options = {}) => {
     const Swal = await loadSwal();
+    const { actionLabel, onAction, ...rest } = options;
+    const hasAction = typeof actionLabel === 'string' && actionLabel !== '';
 
-    return Swal.fire({
+    const result = await Swal.fire({
         toast: true,
         position: 'top-end',
-        showConfirmButton: false,
-        timer: 2200,
-        customClass: { popup: 'es-swal-toast' },
-        ...options,
+        showConfirmButton: hasAction,
+        confirmButtonText: hasAction ? actionLabel : undefined,
+        timer: hasAction ? 5000 : 2200,
+        timerProgressBar: hasAction,
+        customClass: {
+            popup: 'es-swal-toast',
+            confirmButton: 'es-swal-toast-action',
+        },
+        ...rest,
     });
+
+    if (result.isConfirmed && typeof onAction === 'function') {
+        onAction();
+    }
+
+    return result;
 };
+window.esToastUndo = (options = {}) => window.esToast({
+    icon: 'info',
+    timer: 5000,
+    ...options,
+});
 window.esConfirm = async (options = {}) => {
     const Swal = await loadSwal();
 

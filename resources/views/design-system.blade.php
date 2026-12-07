@@ -257,6 +257,63 @@
             </div>
         </section>
 
+        <section aria-labelledby="ds-components">
+            <h2 id="ds-components" class="font-display text-2xl text-navy-900 dark:text-teal-50">{{ \App\Constants\DesignSystemConstant::LABEL_COMPONENTS }}</h2>
+
+            <h3 class="mt-6 text-sm font-semibold uppercase tracking-[0.12em] text-slate-500">{{ \App\Constants\DesignSystemConstant::LABEL_NOTIFICATIONS }}</h3>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">{{ \App\Constants\DesignSystemConstant::LABEL_NOTIFICATIONS_NOTE }}</p>
+            <div class="mt-3">
+                <livewire:notifications.notification-center />
+            </div>
+
+            <h3 class="mt-8 text-sm font-semibold uppercase tracking-[0.12em] text-slate-500">{{ \App\Constants\DesignSystemConstant::LABEL_TOAST_UNDO }}</h3>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">{{ \App\Constants\DesignSystemConstant::LABEL_TOAST_UNDO_NOTE }}</p>
+            <button
+                type="button"
+                class="es-btn es-btn-outline mt-3"
+                x-data
+                @click="window.esToastUndo({ title: @js(\App\Constants\DesignSystemConstant::LABEL_SHOW_UNDO_TOAST), text: @js(\App\Constants\DesignSystemConstant::TOAST_BODY), actionLabel: @js(__(\App\Constants\UiConstant::LABEL_UNDO)), onAction: () => window.esToast({ title: @js(__(\App\Constants\DesignSystemConstant::LABEL_UNDO_DEMO_DONE)), icon: 'success' }) })"
+            >{{ \App\Constants\DesignSystemConstant::LABEL_SHOW_UNDO_TOAST }}</button>
+
+            <h3 class="mt-8 text-sm font-semibold uppercase tracking-[0.12em] text-slate-500">{{ \App\Constants\DesignSystemConstant::LABEL_SPARKLINE }}</h3>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">{{ \App\Constants\DesignSystemConstant::LABEL_SPARKLINE_NOTE }}</p>
+            <x-ui.bento-card class="mt-3 max-w-sm p-4" :reveal="false">
+                <p class="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">{{ \App\Constants\DashboardConstant::LABEL_REGISTRATIONS_14D }}</p>
+                <p class="mt-1 font-display text-2xl font-semibold text-navy-900 dark:text-teal-50">128</p>
+                <x-ui.sparkline :points="[3, 5, 2, 8, 6, 9, 7, 12, 10, 14, 11, 15, 13, 16]" :label="\App\Constants\DashboardConstant::LABEL_REGISTRATION_TREND" class="mt-2" />
+            </x-ui.bento-card>
+
+            <h3 class="mt-8 text-sm font-semibold uppercase tracking-[0.12em] text-slate-500">{{ \App\Constants\DesignSystemConstant::LABEL_EMPTY_ART }}</h3>
+            <div class="mt-3 grid gap-4 sm:grid-cols-3">
+                @foreach (['search', 'calendar', 'ticket'] as $variant)
+                    <x-ui.empty-state
+                        :title="ucfirst($variant)"
+                        :description="\App\Constants\DesignSystemConstant::EMPTY_BODY"
+                        :illustration="$variant"
+                        :reveal="false"
+                    />
+                @endforeach
+            </div>
+
+            <h3 class="mt-8 text-sm font-semibold uppercase tracking-[0.12em] text-slate-500">{{ \App\Constants\DesignSystemConstant::LABEL_PROGRESS_RING }} + {{ \App\Constants\DesignSystemConstant::LABEL_CHECKLIST }}</h3>
+            <x-ui.bento-card class="mt-3 max-w-sm p-5" :reveal="false">
+                <div class="flex items-center gap-4">
+                    <x-ui.progress-ring :percent="60" :label="\App\Constants\DashboardConstant::LABEL_PROFILE_PROGRESS" />
+                    <div>
+                        <h3 class="font-display text-lg text-navy-900 dark:text-teal-50">{{ \App\Constants\DashboardConstant::LABEL_PROFILE_CHECKLIST }}</h3>
+                        <p class="text-sm text-slate-500">3/5</p>
+                    </div>
+                </div>
+                <ul class="es-checklist mt-4">
+                    <li class="es-checklist-item is-done"><span class="es-checklist-mark" aria-hidden="true">✓</span><span>{{ __(\App\Constants\DashboardConstant::LABEL_CHECK_INTERESTS) }}</span></li>
+                    <li class="es-checklist-item is-done"><span class="es-checklist-mark" aria-hidden="true">✓</span><span>{{ __(\App\Constants\DashboardConstant::LABEL_CHECK_BUCKET) }}</span></li>
+                    <li class="es-checklist-item"><span class="es-checklist-mark" aria-hidden="true"></span><a href="#" class="underline-offset-2 hover:underline">{{ __(\App\Constants\DashboardConstant::LABEL_CHECK_PHOTO) }}</a></li>
+                    <li class="es-checklist-item"><span class="es-checklist-mark" aria-hidden="true"></span><a href="#" class="underline-offset-2 hover:underline">{{ __(\App\Constants\DashboardConstant::LABEL_CHECK_VERIFIED) }}</a></li>
+                    <li class="es-checklist-item"><span class="es-checklist-mark" aria-hidden="true"></span><a href="#" class="underline-offset-2 hover:underline">{{ __(\App\Constants\DashboardConstant::LABEL_CHECK_ATTENDANCE) }}</a></li>
+                </ul>
+            </x-ui.bento-card>
+        </section>
+
         <section aria-labelledby="ds-skeletons">
             <h2 id="ds-skeletons" class="font-display text-2xl text-navy-900 dark:text-teal-50">{{ \App\Constants\DesignSystemConstant::LABEL_SKELETONS }}</h2>
             <div class="mt-4 grid gap-4 sm:grid-cols-2">

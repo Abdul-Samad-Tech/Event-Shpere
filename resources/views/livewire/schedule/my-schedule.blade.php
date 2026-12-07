@@ -13,7 +13,13 @@
     </div>
 
     @if ($picks->isEmpty())
-        <p class="es-agenda-empty">{{ __(\App\Constants\SessionConstant::LABEL_DAY_EMPTY) }}</p>
+        <x-ui.empty-state
+            :title="__(\App\Constants\SessionConstant::LABEL_SCHEDULE_EMPTY_TITLE)"
+            :description="__(\App\Constants\SessionConstant::LABEL_SCHEDULE_EMPTY_HELP)"
+            :cta-href="route(\App\Constants\RouteConstant::EVENTS_INDEX)"
+            :cta-label="__(\App\Constants\DashboardConstant::LABEL_BROWSE_EVENTS)"
+            illustration="calendar"
+        />
     @else
         <x-ui.bento-grid class="es-schedule-grid">
             @foreach ($picks as $session)

@@ -25,6 +25,7 @@
     @pointermove="pointerMove($event)"
     @pointerup="pointerUp()"
     @pointercancel="pointerUp()"
+    @es-bookmark-removed.window="if ($event.detail.eventId === {{ $event->id }}) { window.esToastUndo({ title: @js(__(\App\Constants\BrowseConstant::LABEL_BOOKMARK_REMOVED)), text: @js($event->title), actionLabel: @js(__(\App\Constants\UiConstant::LABEL_UNDO)), onAction: () => $wire.toggleBookmark({{ $event->id }}) }); }"
     :style="cardStyle()"
 >
     <p class="es-swipe-label" x-show="x >= 24" x-cloak x-text="labels.save" aria-live="polite"></p>

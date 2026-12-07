@@ -5,6 +5,7 @@ namespace App\Livewire\Registration;
 use App\Constants\PulseConstant;
 use App\Constants\RouteConstant;
 use App\Constants\ScheduleConflictConstant;
+use App\Constants\ShowEventConstant;
 use App\Constants\TeamConstant;
 use App\Constants\WaitlistConstant;
 use App\Enums\RegistrationStatus;
@@ -41,6 +42,8 @@ class RegisterButton extends Component
     public string $teamName = '';
 
     public ?int $teamId = null;
+
+    public ?int $undoRegistrationId = null;
 
     public function mount(Event $event): void
     {
@@ -141,16 +144,53 @@ class RegisterButton extends Component
 
         try {
             $registrationService->cancel($registration);
+            $this->undoRegistrationId = $registration->team_id === null ? $registration->id : null;
             $this->registrationId = null;
             $this->status = null;
             $this->flashMessage = 'Your registration has been cancelled.';
             $this->flashType = 'success';
             $this->dispatch('registration-updated');
+            $this->dispatch('es-registration-cancelled', canUndo: $this->undoRegistrationId !== null);
         } catch (InvalidArgumentException $exception) {
             $this->flashMessage = $exception->getMessage();
             $this->flashType = 'error';
             $this->refreshRegistration();
         }
+    }
+
+    public function undoCancel(RegistrationService $registrationService): void
+    {
+        $user = auth()->user();
+
+        if ($user === null || $this->undoRegistrationId === null) {
+            return;
+        }
+
+        $registration = EventRegistration::query()
+            ->whereKey($this->undoRegistrationId)
+            ->where('user_id', $user->id)
+            ->first();
+
+        if (! $registration instanceof EventRegistration
+            || $registration->status !== RegistrationStatus::Cancelled) {
+            $this->undoRegistrationId = null;
+            $this->refreshRegistration();
+
+            return;
+        }
+
+        try {
+            $registrationService->register($user, $this->event);
+            $this->undoRegistrationId = null;
+            $this->flashMessage = ShowEventConstant::LABEL_RESTORED;
+            $this->flashType = 'success';
+        } catch (InvalidArgumentException $exception) {
+            $this->flashMessage = $exception->getMessage();
+            $this->flashType = 'error';
+        }
+
+        $this->dispatch('registration-updated');
+        $this->refreshRegistration();
     }
 
     public function createTeam(TeamService $teams): void

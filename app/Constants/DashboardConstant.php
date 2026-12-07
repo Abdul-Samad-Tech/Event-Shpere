@@ -68,6 +68,26 @@ final class DashboardConstant
 
     public const LABEL_MY_REGISTRATIONS = 'My registrations';
 
+    public const LABEL_REGISTRATIONS_14D = 'Registrations · last 14 days';
+
+    public const LABEL_REGISTRATION_TREND = 'Registrations per day over the last 14 days';
+
+    public const LABEL_PROFILE_CHECKLIST = 'Profile checklist';
+
+    public const LABEL_PROFILE_COMPLETE = 'Profile complete';
+
+    public const LABEL_PROFILE_PROGRESS = 'Profile completion';
+
+    public const LABEL_CHECK_INTERESTS = 'Pick your interests';
+
+    public const LABEL_CHECK_BUCKET = 'Choose a preferred time';
+
+    public const LABEL_CHECK_PHOTO = 'Add a profile photo';
+
+    public const LABEL_CHECK_VERIFIED = 'Verify your email';
+
+    public const LABEL_CHECK_ATTENDANCE = 'Opt in to show attendance';
+
     public const LABEL_NO_REGISTRATIONS = 'No registrations yet';
 
     public const LABEL_NO_REGISTRATIONS_HELP = 'Browse campus events and claim your seat to get started.';

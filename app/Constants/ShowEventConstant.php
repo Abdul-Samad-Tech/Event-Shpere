@@ -72,6 +72,10 @@ final class ShowEventConstant
 
     public const LABEL_CANCEL_CONFIRM = 'Yes, cancel';
 
+    public const LABEL_CANCELLED_TOAST = 'Registration cancelled';
+
+    public const LABEL_RESTORED = 'Your registration was restored.';
+
     public const LABEL_ON_WAITLIST_DETAIL = 'You are on the waitlist.';
 
     public const LABEL_LEAVE_WAITLIST = 'Leave waitlist';

@@ -117,6 +117,18 @@ class OrganizerDashboard extends Component
             })
             ->count();
 
+        $trend = EventRegistration::query()
+            ->whereIn('event_id', $eventIds)
+            ->where('created_at', '>=', now()->subDays(13)->startOfDay())
+            ->selectRaw('DATE(created_at) as day, COUNT(*) as total')
+            ->groupBy('day')
+            ->pluck('total', 'day');
+
+        $registrationTrend = collect(range(13, 0))
+            ->map(fn (int $i) => now()->subDays($i)->toDateString())
+            ->map(fn (string $day) => (int) ($trend[$day] ?? 0))
+            ->all();
+
         $pendingCount = $events->where('status', EventStatus::Pending)->count();
         $approvedCount = $events->where('status', EventStatus::Approved)->count();
         $focus = $this->focusEvent($events);
@@ -129,6 +141,7 @@ class OrganizerDashboard extends Component
             'events' => $events,
             'totalRegistrations' => $totalRegistrations,
             'totalCheckedIn' => $totalCheckedIn,
+            'registrationTrend' => $registrationTrend,
             'pendingCount' => $pendingCount,
             'approvedCount' => $approvedCount,
             'focus' => $focus,

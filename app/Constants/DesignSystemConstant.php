@@ -80,6 +80,30 @@ final class DesignSystemConstant
 
     public const LABEL_SKELETONS = 'Skeletons';
 
+    public const LABEL_COMPONENTS = 'App components';
+
+    public const LABEL_NOTIFICATIONS = 'Notification center';
+
+    public const LABEL_NOTIFICATIONS_NOTE = 'Livewire bell in the app header: unread badge, dropdown, mark-all-read, backed by database notifications.';
+
+    public const LABEL_TOAST_UNDO = 'Toast with Undo';
+
+    public const LABEL_TOAST_UNDO_NOTE = 'esToastUndo shows an action button with a 5 s timer; the callback can revert the change.';
+
+    public const LABEL_SHOW_UNDO_TOAST = 'Show undo toast';
+
+    public const LABEL_UNDO_DEMO_DONE = 'Change undone.';
+
+    public const LABEL_SPARKLINE = 'Sparkline stat card';
+
+    public const LABEL_SPARKLINE_NOTE = 'Inline SVG trend, no chart library. Used for 14-day registrations on the organizer dashboard.';
+
+    public const LABEL_EMPTY_ART = 'Empty-state illustrations';
+
+    public const LABEL_PROGRESS_RING = 'Progress ring';
+
+    public const LABEL_CHECKLIST = 'Onboarding checklist';
+
     public const PRESET_SUBTLE = 'subtle';
 
     public const PRESET_STANDARD = 'standard';

@@ -66,6 +66,18 @@
             </x-ui.bento-card>
         @endif
 
+        <x-ui.bento-card class="p-4">
+            <p class="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">{{ \App\Constants\DashboardConstant::LABEL_REGISTRATIONS_14D }}</p>
+            <p class="mt-1 font-display text-2xl font-semibold text-teal-900 dark:text-teal-100">
+                <x-ui.number-ticker :value="$totalRegistrations" :duration="700" />
+            </p>
+            <x-ui.sparkline
+                :points="$registrationTrend ?? []"
+                :label="__(\App\Constants\DashboardConstant::LABEL_REGISTRATION_TREND)"
+                class="mt-2"
+            />
+        </x-ui.bento-card>
+
         @if ($focus instanceof \App\Models\Event && $ops instanceof \App\Types\DoorOpsSnapshot)
             <x-ui.bento-card span="tall" class="p-5" data-tour="ops">
                 <div class="flex flex-wrap items-end justify-between gap-3">
@@ -224,6 +236,7 @@
                     description="{{ \App\Constants\DashboardConstant::LABEL_NO_EVENTS_HELP }}"
                     :cta-href="route(\App\Constants\RouteConstant::EVENTS_CREATE)"
                     :cta-label="$createLabel"
+                    illustration="calendar"
                 />
             @endforelse
         </div>

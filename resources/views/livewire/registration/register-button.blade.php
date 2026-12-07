@@ -2,6 +2,7 @@
     x-data
     @request-register.window="$wire.register()"
     @request-claim.window="$wire.claim()"
+    @es-registration-cancelled.window="if ($event.detail.canUndo) { window.esToastUndo({ title: @js(__(\App\Constants\ShowEventConstant::LABEL_CANCELLED_TOAST)), text: @js($event->title), actionLabel: @js(__(\App\Constants\UiConstant::LABEL_UNDO)), onAction: () => $wire.undoCancel() }); }"
     @if ($status === \App\Enums\RegistrationStatus::Offered->value) wire:poll.15s @endif
 >
     <div class="es-card es-card-pad" id="event-registration">
