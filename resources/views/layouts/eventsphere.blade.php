@@ -40,7 +40,7 @@
     </head>
     <body class="font-sans antialiased bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
         <div id="es-ajax-progress" class="es-ajax-progress" aria-hidden="true"></div>
-        <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:text-navy-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400">{{ __(\App\Constants\UiConstant::LABEL_SKIP_CONTENT) }}</a>
+        <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-es-1 focus:bg-white focus:px-3 focus:py-2 focus:text-navy-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400">{{ __(\App\Constants\UiConstant::LABEL_SKIP_CONTENT) }}</a>
         <div class="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(11,61,74,0.07),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(232,93,76,0.05),transparent_45%)] dark:bg-[radial-gradient(ellipse_at_top,rgba(45,160,160,0.08),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(232,93,76,0.06),transparent_45%)]"></div>
 
         <div @class([
@@ -67,7 +67,7 @@
                         <a
                             href="{{ route(\App\Constants\RouteConstant::EVENTS_INDEX) }}"
                             @class([
-                                'es-nav-link relative rounded-xl px-3 py-2 text-sm font-medium transition duration-200',
+                                'es-nav-link relative rounded-es-2 px-3 py-2 text-sm font-medium transition duration-200',
                                 'is-active' => request()->routeIs('events.*'),
                             ])
                             wire:navigate.hover
@@ -76,14 +76,14 @@
                         </a>
                         <a
                             href="{{ route(\App\Constants\RouteConstant::HOME) }}#{{ \App\Constants\HomeConstant::ANCHOR_ABOUT }}"
-                            class="es-nav-link relative rounded-xl px-3 py-2 text-sm font-medium transition duration-200"
+                            class="es-nav-link relative rounded-es-2 px-3 py-2 text-sm font-medium transition duration-200"
                         >
                             {{ __(\App\Constants\UiConstant::LABEL_ABOUT) }}
                         </a>
                         <a
                             href="{{ route(\App\Constants\RouteConstant::LEADERBOARD) }}"
                             @class([
-                                'es-nav-link relative rounded-xl px-3 py-2 text-sm font-medium transition duration-200',
+                                'es-nav-link relative rounded-es-2 px-3 py-2 text-sm font-medium transition duration-200',
                                 'is-active' => request()->routeIs(\App\Constants\RouteConstant::LEADERBOARD),
                             ])
                             wire:navigate.hover
@@ -93,7 +93,7 @@
                         <a
                             href="{{ route(\App\Constants\RouteConstant::CERTIFICATES_VERIFY) }}"
                             @class([
-                                'es-nav-link relative rounded-xl px-3 py-2 text-sm font-medium transition duration-200',
+                                'es-nav-link relative rounded-es-2 px-3 py-2 text-sm font-medium transition duration-200',
                                 'is-active' => request()->routeIs('certificates.*') || request()->routeIs('verify'),
                             ])
                             wire:navigate.hover
@@ -103,7 +103,7 @@
                         <a
                             href="{{ route(\App\Constants\RouteConstant::CONTACT) }}"
                             @class([
-                                'es-nav-link relative rounded-xl px-3 py-2 text-sm font-medium transition duration-200',
+                                'es-nav-link relative rounded-es-2 px-3 py-2 text-sm font-medium transition duration-200',
                                 'is-active' => request()->routeIs(\App\Constants\RouteConstant::CONTACT),
                             ])
                             wire:navigate.hover
@@ -159,7 +159,7 @@
                                     x-cloak
                                     x-transition
                                     @click.outside="open = false"
-                                    class="es-glass-menu absolute end-0 z-50 mt-2 w-48 rounded-xl p-1"
+                                    class="es-glass-menu absolute end-0 z-50 mt-2 w-48 rounded-es-2 p-1"
                                     role="menu"
                                 >
                                     <a
@@ -182,7 +182,7 @@
 
                         <button
                             type="button"
-                            class="es-nav-toggle inline-flex items-center justify-center rounded-xl p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 lg:hidden"
+                            class="es-nav-toggle inline-flex items-center justify-center rounded-es-2 p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 lg:hidden"
                             @click="mobileOpen = !mobileOpen"
                             :aria-expanded="mobileOpen.toString()"
                             aria-controls="mobile-nav"
@@ -208,16 +208,16 @@
                 >
                     <div class="flex flex-col gap-1">
                         <x-ui.locale-switcher class="px-3 py-2" />
-                        <button type="button" class="es-nav-link relative rounded-xl px-3 py-2.5 text-start text-sm font-medium hover:bg-teal-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral-500 dark:hover:bg-slate-900" @click="$dispatch('command-palette-open')">{{ __(\App\Constants\CommandPaletteConstant::LABEL_OPEN) }}</button>
-                        <a href="{{ route(\App\Constants\RouteConstant::EVENTS_INDEX) }}" class="es-nav-link relative rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-teal-50 dark:hover:bg-slate-900" wire:navigate>{{ __(\App\Constants\UiConstant::LABEL_EVENTS) }}</a>
-                        <a href="{{ route(\App\Constants\RouteConstant::HOME) }}#{{ \App\Constants\HomeConstant::ANCHOR_ABOUT }}" class="es-nav-link relative rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-teal-50 dark:hover:bg-slate-900">{{ __(\App\Constants\UiConstant::LABEL_ABOUT) }}</a>
-                        <a href="{{ route(\App\Constants\RouteConstant::LEADERBOARD) }}" class="es-nav-link relative rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-teal-50 dark:hover:bg-slate-900" wire:navigate>{{ __(\App\Constants\UiConstant::LABEL_LEADERBOARD) }}</a>
+                        <button type="button" class="es-nav-link relative rounded-es-2 px-3 py-2.5 text-start text-sm font-medium hover:bg-teal-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral-500 dark:hover:bg-slate-900" @click="$dispatch('command-palette-open')">{{ __(\App\Constants\CommandPaletteConstant::LABEL_OPEN) }}</button>
+                        <a href="{{ route(\App\Constants\RouteConstant::EVENTS_INDEX) }}" class="es-nav-link relative rounded-es-2 px-3 py-2.5 text-sm font-medium hover:bg-teal-50 dark:hover:bg-slate-900" wire:navigate>{{ __(\App\Constants\UiConstant::LABEL_EVENTS) }}</a>
+                        <a href="{{ route(\App\Constants\RouteConstant::HOME) }}#{{ \App\Constants\HomeConstant::ANCHOR_ABOUT }}" class="es-nav-link relative rounded-es-2 px-3 py-2.5 text-sm font-medium hover:bg-teal-50 dark:hover:bg-slate-900">{{ __(\App\Constants\UiConstant::LABEL_ABOUT) }}</a>
+                        <a href="{{ route(\App\Constants\RouteConstant::LEADERBOARD) }}" class="es-nav-link relative rounded-es-2 px-3 py-2.5 text-sm font-medium hover:bg-teal-50 dark:hover:bg-slate-900" wire:navigate>{{ __(\App\Constants\UiConstant::LABEL_LEADERBOARD) }}</a>
                         @auth
-                            <a href="{{ route(\App\Constants\RouteConstant::DASHBOARD) }}" class="es-nav-link relative inline-flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-teal-50 dark:hover:bg-slate-900" wire:navigate>
+                            <a href="{{ route(\App\Constants\RouteConstant::DASHBOARD) }}" class="es-nav-link relative inline-flex items-center gap-2.5 rounded-es-2 px-3 py-2.5 text-sm font-medium hover:bg-teal-50 dark:hover:bg-slate-900" wire:navigate>
                                 <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 8.25V6zM13.5 6A2.25 2.25 0 0115.75 3.75H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 018.25 20.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>
                                 {{ __(\App\Constants\UiConstant::LABEL_DASHBOARD) }}
                             </a>
-                            <a href="{{ route(\App\Constants\RouteConstant::PROFILE) }}" class="es-nav-link relative inline-flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-teal-50 dark:hover:bg-slate-900" wire:navigate>
+                            <a href="{{ route(\App\Constants\RouteConstant::PROFILE) }}" class="es-nav-link relative inline-flex items-center gap-2.5 rounded-es-2 px-3 py-2.5 text-sm font-medium hover:bg-teal-50 dark:hover:bg-slate-900" wire:navigate>
                                 <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
                                 {{ __(\App\Constants\UiConstant::LABEL_PROFILE) }}
                             </a>
@@ -226,8 +226,8 @@
                                 :key="'logout-mobile'"
                             />
                         @endauth
-                        <a href="{{ route(\App\Constants\RouteConstant::CERTIFICATES_VERIFY) }}" class="es-nav-link relative rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-teal-50 dark:hover:bg-slate-900" wire:navigate>{{ __(\App\Constants\UiConstant::LABEL_VERIFY_CERTIFICATE) }}</a>
-                        <a href="{{ route(\App\Constants\RouteConstant::CONTACT) }}" class="es-nav-link relative rounded-xl px-3 py-2.5 text-sm font-medium hover:bg-teal-50 dark:hover:bg-slate-900" wire:navigate>{{ __(\App\Constants\UiConstant::LABEL_CONTACT) }}</a>
+                        <a href="{{ route(\App\Constants\RouteConstant::CERTIFICATES_VERIFY) }}" class="es-nav-link relative rounded-es-2 px-3 py-2.5 text-sm font-medium hover:bg-teal-50 dark:hover:bg-slate-900" wire:navigate>{{ __(\App\Constants\UiConstant::LABEL_VERIFY_CERTIFICATE) }}</a>
+                        <a href="{{ route(\App\Constants\RouteConstant::CONTACT) }}" class="es-nav-link relative rounded-es-2 px-3 py-2.5 text-sm font-medium hover:bg-teal-50 dark:hover:bg-slate-900" wire:navigate>{{ __(\App\Constants\UiConstant::LABEL_CONTACT) }}</a>
                     </div>
                 </div>
             </nav>

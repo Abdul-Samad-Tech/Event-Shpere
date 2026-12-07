@@ -771,7 +771,10 @@ let aosApi = null;
 let aosLoading = null;
 
 const refreshAos = () => {
-    if (!document.querySelector('[data-aos]')) {
+    if (
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        || !document.querySelector('[data-aos]')
+    ) {
         return;
     }
 
@@ -792,6 +795,7 @@ const refreshAos = () => {
                 easing: 'ease-out-cubic',
                 offset: 40,
                 startEvent: aosReadyEvent,
+                disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
             });
             aosApi = api;
             document.dispatchEvent(new Event(aosReadyEvent));

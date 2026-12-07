@@ -20,8 +20,8 @@
     </div>
 
     <div wire:loading.delay class="mt-2 space-y-2">
-        <div class="h-12 animate-pulse rounded-2xl bg-slate-200 dark:bg-slate-800"></div>
-        <div class="h-12 animate-pulse rounded-2xl bg-slate-200 dark:bg-slate-800"></div>
+        <div class="h-12 animate-pulse rounded-es-3 bg-slate-200 motion-reduce:animate-none dark:bg-slate-800"></div>
+        <div class="h-12 animate-pulse rounded-es-3 bg-slate-200 motion-reduce:animate-none dark:bg-slate-800"></div>
     </div>
 
     <ul class="es-card divide-y divide-slate-100 overflow-hidden dark:divide-slate-800" aria-live="polite">

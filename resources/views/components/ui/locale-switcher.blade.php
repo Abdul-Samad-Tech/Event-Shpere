@@ -8,7 +8,7 @@
         ? \App\Constants\LocaleConstant::LABEL_URDU
         : \App\Constants\LocaleConstant::LABEL_ENGLISH;
     $triggerClass = $tone === 'hero'
-        ? 'inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-teal-50 transition hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40'
+        ? 'inline-flex h-9 w-9 items-center justify-center rounded-es-2 border border-white/20 bg-white/10 text-teal-50 transition hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40'
         : 'es-nav-icon inline-flex h-9 w-9 items-center justify-center rounded-es border focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400';
 @endphp
 

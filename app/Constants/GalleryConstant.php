@@ -44,6 +44,8 @@ final class GalleryConstant
 
     public const LABEL_PREVIEW = 'Gallery preview';
 
+    public const LABEL_IMAGE_ALT = ':event gallery image';
+
     public const LABEL_CLOSE = 'Close';
 
     public const MESSAGE_MAX_PENDING = 'You already have the maximum pending photos for this event.';

@@ -212,7 +212,7 @@
         @if ($viewMode === \App\Constants\BrowseConstant::VIEW_DISCOVER)
             @include('livewire.events.partials.discover-deck')
         @elseif ($viewMode === \App\Constants\BrowseConstant::VIEW_CALENDAR)
-            <div class="rounded-2xl border border-slate-200/80 bg-white p-3 dark:border-slate-800 dark:bg-slate-900/80 sm:p-5">
+            <div class="rounded-es-3 border border-slate-200/80 bg-white p-3 dark:border-slate-800 dark:bg-slate-900/80 sm:p-5">
                 <div class="mb-4 flex items-center justify-between gap-3">
                     <button type="button" wire:click="shiftMonth(-1)" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-navy-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 dark:border-white/15 dark:text-teal-50" aria-label="{{ __(\App\Constants\BrowseConstant::LABEL_PREVIOUS_MONTH) }}">
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 19l-7-7 7-7"/></svg>
@@ -230,7 +230,7 @@
                 <div class="mt-1 grid grid-cols-7 gap-1">
                     @foreach ($weeks as $week)
                         @foreach ($week as $day)
-                            <div class="min-h-14 rounded-lg border border-slate-100 p-1 sm:min-h-24 sm:p-2 dark:border-white/10 {{ $day['inMonth'] ? 'bg-white dark:bg-slate-900' : 'bg-slate-50 text-slate-400 dark:bg-slate-950/40' }} {{ $day['isToday'] ? 'ring-1 ring-coral-400' : '' }}">
+                            <div class="min-h-14 rounded-es-1 border border-slate-100 p-1 sm:min-h-24 sm:p-2 dark:border-white/10 {{ $day['inMonth'] ? 'bg-white dark:bg-slate-900' : 'bg-slate-50 text-slate-400 dark:bg-slate-950/40' }} {{ $day['isToday'] ? 'ring-1 ring-coral-400' : '' }}">
                                 <p class="text-xs font-semibold text-navy-900 dark:text-teal-50">{{ $day['day'] }}</p>
                                 @if ($day['events']->isNotEmpty())
                                     <p class="mt-1 text-[0.65rem] font-semibold text-coral-600 sm:hidden">{{ $day['events']->count() }}</p>
@@ -252,7 +252,7 @@
                 <ul class="mt-4 space-y-2 sm:hidden">
                     @foreach ($events as $event)
                         <li>
-                            <a href="{{ route(\App\Constants\RouteConstant::EVENTS_SHOW, $event) }}" wire:navigate class="flex items-start justify-between gap-3 rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 dark:border-white/10">
+                            <a href="{{ route(\App\Constants\RouteConstant::EVENTS_SHOW, $event) }}" wire:navigate class="flex items-start justify-between gap-3 rounded-es-2 border border-slate-200 px-3 py-2 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 dark:border-white/10">
                                 <span>
                                     <span class="block font-semibold text-navy-900 dark:text-teal-50">{{ $event->title }}</span>
                                     <span class="text-xs text-slate-500">{{ \App\Support\DisplayTime::format($event->start_at, 'M j, g:i A') }}</span>
