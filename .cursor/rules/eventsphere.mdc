@@ -1,0 +1,44 @@
+---
+description: EventSphere stack, design tokens, and where UI and domain code belong
+alwaysApply: true
+---
+
+# EventSphere
+
+Public UI is Blade + Livewire 3 + Volt + Alpine. Do not add React unless the user explicitly asks. Filament 4 stays the `/admin` panel. Realtime uses Laravel Reverb, Echo, and `routes/channels.php`.
+
+## Tokens
+
+Use the teal / navy / coral palette already defined:
+
+- `tailwind.config.js`: `font-sans` is DM Sans, `font-display` is Fraunces, `darkMode` is `class`, colors `navy` and `coral`.
+- `:root` custom properties live in `resources/css/partials/base.css` (imported by `resources/css/app.css`): `--es-teal` `#0b3d4a`, `--es-navy` `#071a28`, `--es-coral` `#e85d4c`.
+
+```blade
+{{-- Good --}}
+<h1 class="font-display text-navy-900 dark:text-teal-50">{{ $title }}</h1>
+
+{{-- Bad: a new palette or a display font that is not Fraunces --}}
+<h1 class="font-serif text-[#c9963a]">{{ $title }}</h1>
+```
+
+## Every UI change
+
+- Support dark mode (`dark:` or `.dark` rules).
+- Honor `prefers-reduced-motion`.
+- Keep keyboard focus visible (`focus-visible`).
+- Fit at 360px width with no horizontal scroll.
+
+## Where code goes
+
+- Reusable UI: `resources/views/components/ui`.
+- No magic strings: labels, routes, and roles go in `app/Constants` (or an existing enum).
+- Business rules go in `app/Services`, not in Blade or Livewire render methods.
+
+```php
+// Good
+return redirect()->route(RouteConstant::LOGIN);
+
+// Bad
+return redirect('/login');
+```

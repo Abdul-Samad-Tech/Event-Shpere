@@ -1,0 +1,13 @@
+<meta name="description" content="{{ $shareMeta->description }}">
+<meta property="og:type" content="{{ \App\Constants\ShareConstant::OG_TYPE }}">
+<meta property="og:site_name" content="{{ \App\Constants\AppConstant::APP_NAME }}">
+<meta property="og:title" content="{{ $shareMeta->title }}">
+<meta property="og:description" content="{{ $shareMeta->description }}">
+<meta property="og:url" content="{{ $shareMeta->url }}">
+<meta property="og:image" content="{{ $shareMeta->image }}">
+<meta property="og:image:width" content="{{ \App\Constants\ShareConstant::WIDTH }}">
+<meta property="og:image:height" content="{{ \App\Constants\ShareConstant::HEIGHT }}">
+<meta name="twitter:card" content="{{ \App\Constants\ShareConstant::TWITTER_CARD }}">
+<meta name="twitter:title" content="{{ $shareMeta->title }}">
+<meta name="twitter:description" content="{{ $shareMeta->description }}">
+<meta name="twitter:image" content="{{ $shareMeta->image }}">

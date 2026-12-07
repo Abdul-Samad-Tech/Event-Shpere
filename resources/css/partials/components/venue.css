@@ -1,0 +1,59 @@
+@layer components {
+    .es-venue-stage {
+        position: relative;
+    }
+
+    .es-venue-canvas {
+        box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.16);
+    }
+
+    .es-venue-canvas:active {
+        cursor: grabbing;
+    }
+
+    .es-venue-mode {
+        border-radius: 9999px;
+        padding: 0.4rem 0.8rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #0b3d4a;
+        background: #ccfbf1;
+    }
+
+    .es-venue-mode[aria-pressed='true'] {
+        color: #fff7ed;
+        background: #e85d4c;
+    }
+
+    .dark .es-venue-mode {
+        color: #ccfbf1;
+        background: #134e4a;
+    }
+
+    .dark .es-venue-mode[aria-pressed='true'] {
+        color: #fff7ed;
+        background: #e85d4c;
+    }
+
+    .es-venue-tip {
+        position: absolute;
+        z-index: 2;
+        max-width: 14rem;
+        pointer-events: none;
+        border-radius: 0.75rem;
+        padding: 0.4rem 0.65rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #f0fdfa;
+        background: #071a28;
+        box-shadow: 0 8px 24px rgba(7, 26, 40, 0.35);
+    }
+
+    .dark .es-venue-tip {
+        color: #ccfbf1;
+        background: #0b3d4a;
+    }
+
+}

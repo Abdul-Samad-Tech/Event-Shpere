@@ -1,0 +1,115 @@
+.es-team-step,
+.es-team-card,
+.es-team-roster {
+    min-width: 0;
+}
+
+.es-team-members,
+.es-team-roster-list {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.85rem;
+    padding: 0;
+    list-style: none;
+}
+
+.es-team-member,
+.es-team-roster-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-width: 0;
+    color: #0f172a;
+}
+
+.dark .es-team-member,
+.dark .es-team-roster-row {
+    color: #e2e8f0;
+}
+
+.es-team-remove {
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #e85d4c;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.es-team-remove:focus-visible,
+.es-team-check:focus-visible,
+.es-team-link:focus-visible,
+.es-team-card a:focus-visible {
+    outline: 2px solid #e85d4c;
+    outline-offset: 2px;
+}
+
+.es-team-invite {
+    margin-top: 1rem;
+    min-width: 0;
+}
+
+.es-team-link {
+    margin-top: 0.35rem;
+    overflow-wrap: anywhere;
+    color: #0b3d4a;
+    font-size: 0.9rem;
+}
+
+.dark .es-team-link {
+    color: #99f6e4;
+}
+
+.es-team-qr {
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 0.85rem;
+    padding: 0.65rem;
+    border-radius: 1rem;
+    background: #fff;
+}
+
+.es-team-qr svg {
+    display: block;
+    width: 9.5rem;
+    height: 9.5rem;
+}
+
+.es-team-roster {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-radius: 1.25rem;
+    background: #f8fafc;
+}
+
+.dark .es-team-roster {
+    background: #0b1220;
+}
+
+.es-team-check {
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: #0b3d4a;
+}
+
+.es-team-error {
+    margin-top: 1rem;
+    color: #e85d4c;
+    font-weight: 650;
+}
+
+.es-team-card {
+    display: grid;
+    gap: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .es-team-remove,
+    .es-team-card a {
+        transition: none;
+    }
+}

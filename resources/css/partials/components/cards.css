@@ -1,0 +1,55 @@
+@layer components {
+    .es-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--es-radius);
+        border: 1px solid var(--es-line);
+        background:
+            linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.92)),
+            #fff;
+        box-shadow: var(--es-shadow-sm);
+        -webkit-backdrop-filter: blur(var(--es-glass-blur-sm));
+        backdrop-filter: blur(var(--es-glass-blur-sm));
+    }
+
+    .es-card::before {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        top: 0;
+        height: 2px;
+        background: linear-gradient(90deg, var(--es-teal), var(--es-coral) 42%, var(--es-coral-strong));
+        opacity: 0.85;
+    }
+
+    .dark .es-card {
+        border-color: rgba(226, 232, 240, 0.1);
+        background:
+            linear-gradient(180deg, rgba(15, 23, 42, 0.72), rgba(2, 6, 23, 0.92)),
+            #0b1220;
+        box-shadow: var(--es-shadow);
+    }
+
+    .es-card-pad {
+        padding: 1.35rem 1.4rem;
+    }
+
+    @media (min-width: 640px) {
+        .es-card-pad {
+            padding: 1.6rem 1.75rem;
+        }
+    }
+
+    .es-card-quiet {
+        border-radius: var(--es-radius);
+        border: 1px solid var(--es-line);
+        background: rgba(255, 255, 255, 0.86);
+        box-shadow: var(--es-shadow-sm);
+    }
+
+    .dark .es-card-quiet {
+        border-color: rgba(226, 232, 240, 0.1);
+        background: rgba(15, 23, 42, 0.72);
+    }
+
+}

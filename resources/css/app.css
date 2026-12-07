@@ -1,0 +1,16 @@
+@import './partials/base.css';
+@import './partials/surfaces.css';
+@import './partials/components.css';
+@import './partials/utilities.css';
+@import './partials/animations.css';
+@import './partials/welcome.css';
+@import './partials/design-lab.css';
+@import './partials/browse.css';
+@import './partials/show-page.css';
+@import './partials/schedule.css';
+@import './partials/society.css';
+@import './partials/team.css';
+@import './partials/event-day.css';
+@import './partials/dashboard.css';
+@import './partials/gestures.css';
+@import './partials/recap.css';

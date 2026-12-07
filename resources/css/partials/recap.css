@@ -1,0 +1,103 @@
+.es-recap-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+    .es-recap-stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.es-recap-stats > div {
+    min-width: 0;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--es-line);
+    border-radius: 1rem;
+}
+
+.es-recap-stats dt {
+    margin: 0;
+    color: var(--es-muted, #64748b);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.es-recap-stats dd {
+    margin: 0.35rem 0 0;
+    color: var(--es-ink, #071a28);
+    font-family: Fraunces, Georgia, serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.dark .es-recap-stats dd {
+    color: #f0fdfa;
+}
+
+.es-feedback-emojis {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+.es-feedback-emoji {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    min-width: 0;
+    padding: 0.65rem 0.35rem;
+    border: 1px solid var(--es-line);
+    border-radius: 1rem;
+    background: transparent;
+    transition: border-color 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
+}
+
+.es-feedback-emoji > span:first-child {
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+.es-feedback-emoji-label {
+    color: var(--es-muted, #64748b);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-align: center;
+}
+
+.es-feedback-emoji:hover,
+.es-feedback-emoji:focus-visible {
+    border-color: #e85d4c;
+    outline: none;
+}
+
+.es-feedback-emoji:focus-visible {
+    box-shadow: 0 0 0 2px color-mix(in srgb, #e85d4c 45%, transparent);
+}
+
+.es-feedback-emoji.is-active {
+    border-color: #e85d4c;
+    background: color-mix(in srgb, #e85d4c 12%, transparent);
+    transform: translateY(-1px);
+}
+
+.es-gallery-pending {
+    min-width: 0;
+    padding: 0.75rem;
+    border: 1px solid var(--es-line);
+    border-radius: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .es-feedback-emoji {
+        transition: none;
+    }
+
+    .es-feedback-emoji.is-active {
+        transform: none;
+    }
+}

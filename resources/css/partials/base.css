@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+[x-cloak] {
+    display: none !important;
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+:root {
+    --es-teal: #0b3d4a;
+    --es-teal-deep: #0e4f5f;
+    --es-navy: #071a28;
+    --es-navy-800: #0a2a38;
+    --es-coral: #e85d4c;
+    --es-coral-strong: #d14332;
+    --es-coral-deep: #af3426;
+    --es-ink: #0f172a;
+    --es-muted: #475569;
+    --es-line: rgba(11, 61, 74, 0.1);
+    --es-line-strong: rgba(11, 61, 74, 0.16);
+    --es-fill: rgba(255, 255, 255, 0.88);
+    --es-surface-base: #f4f7f7;
+    --es-surface-raised: #ffffff;
+    --es-surface-glass: rgba(255, 255, 255, 0.82);
+    --es-surface-glass-solid: rgba(255, 255, 255, 0.97);
+    --es-surface-overlay: rgba(7, 26, 40, 0.72);
+    --es-surface: var(--es-surface-raised);
+    --es-glass-blur-sm: 12px;
+    --es-glass-blur: 20px;
+    --es-glass-blur-lg: 32px;
+    --es-glass-border: rgba(255, 255, 255, 0.42);
+    --es-glass-highlight: rgba(255, 255, 255, 0.7);
+    --es-glass-specular: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0) 72%);
+    --es-glass-edge: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.14));
+    --es-glass-chrome: rgba(255, 255, 255, 0.96);
+    --es-glass-fill: var(--es-glass-chrome);
+    --es-glass-chrome-strong: rgba(255, 255, 255, 0.99);
+    --es-glass-chrome-solid: #ffffff;
+    --es-glass-accent: #be3226;
+    --es-glass-muted: #334155;
+    --es-glass-filter: blur(var(--es-glass-blur));
+    --es-glass-noise: none;
+    --es-glass-noise-image: radial-gradient(rgba(7, 26, 40, 0.22) 0.6px, transparent 0.7px);
+    --es-shadow-1: 0 10px 28px -18px rgba(7, 26, 40, 0.35);
+    --es-shadow-2: 0 16px 36px -24px rgba(7, 26, 40, 0.4);
+    --es-shadow-3: 0 24px 56px -32px rgba(7, 26, 40, 0.48);
+    --es-shadow-4: 0 32px 72px -28px rgba(7, 26, 40, 0.55);
+    --es-shadow-sm: var(--es-shadow-1);
+    --es-shadow: var(--es-shadow-3);
+    --es-press-shift: 1px;
+    --es-press-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    --es-press-inset: inset 0 3px 6px rgba(7, 26, 40, 0.28);
+    --es-radius-1: 0.5rem;
+    --es-radius-2: 0.85rem;
+    --es-radius-3: 1.25rem;
+    --es-radius-4: 1.5rem;
+    --es-radius-sm: var(--es-radius-2);
+    --es-radius: var(--es-radius-3);
+    --es-radius-lg: var(--es-radius-4);
+    --es-radius-pill: 9999px;
+    --es-space-1: 0.25rem;
+    --es-space-2: 0.5rem;
+    --es-space-3: 0.75rem;
+    --es-space-4: 1rem;
+    --es-space-6: 1.5rem;
+    --es-space-8: 2rem;
+    --es-space-12: 3rem;
+    --es-type-xs: 0.75rem;
+    --es-type-sm: 0.875rem;
+    --es-type-base: 1rem;
+    --es-type-lg: 1.125rem;
+    --es-type-xl: 1.25rem;
+    --es-type-2xl: 1.5rem;
+    --es-type-3xl: 1.875rem;
+    --es-duration-subtle: 160ms;
+    --es-duration-standard: 280ms;
+    --es-duration-expressive: 480ms;
+    --es-ease-subtle: cubic-bezier(0.4, 0, 0.2, 1);
+    --es-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+    --es-ease-expressive: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark {
+    --es-line: rgba(226, 232, 240, 0.12);
+    --es-line-strong: rgba(226, 232, 240, 0.18);
+    --es-fill: rgba(15, 23, 42, 0.72);
+    --es-surface-base: #071a28;
+    --es-surface-raised: #0b1220;
+    --es-surface-glass: rgba(11, 18, 32, 0.88);
+    --es-surface-glass-solid: rgba(11, 18, 32, 0.97);
+    --es-surface-overlay: rgba(0, 0, 0, 0.66);
+    --es-surface: var(--es-surface-raised);
+    --es-glass-border: rgba(255, 255, 255, 0.14);
+    --es-glass-highlight: rgba(255, 255, 255, 0.22);
+    --es-glass-specular: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 70%);
+    --es-glass-edge: linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.05));
+    --es-glass-chrome: rgba(7, 26, 40, 0.96);
+    --es-glass-fill: var(--es-glass-chrome);
+    --es-glass-chrome-strong: rgba(7, 26, 40, 0.99);
+    --es-glass-chrome-solid: #071a28;
+    --es-glass-accent: #fecaca;
+    --es-glass-muted: #e2e8f0;
+    --es-glass-noise-image: radial-gradient(rgba(255, 255, 255, 0.28) 0.6px, transparent 0.7px);
+    --es-shadow-1: 0 16px 36px -24px rgba(0, 0, 0, 0.55);
+    --es-shadow-2: 0 18px 40px -26px rgba(0, 0, 0, 0.62);
+    --es-shadow-3: 0 22px 48px -30px rgba(0, 0, 0, 0.7);
+    --es-shadow-4: 0 28px 64px -24px rgba(0, 0, 0, 0.75);
+    --es-shadow-sm: var(--es-shadow-1);
+    --es-shadow: var(--es-shadow-3);
+    --es-press-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    --es-press-inset: inset 0 3px 6px rgba(0, 0, 0, 0.45);
+    --es-ink: #f1f5f9;
+    --es-muted: #cbd5e1;
+}
+
+@media (max-width: 767px) {
+    :root {
+        --es-glass-blur-sm: 8px;
+        --es-glass-blur: 12px;
+        --es-glass-blur-lg: 16px;
+    }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root,
+    .dark {
+        --es-surface-glass: var(--es-surface-glass-solid);
+        --es-glass-chrome: var(--es-glass-chrome-solid);
+        --es-glass-chrome-strong: var(--es-glass-chrome-solid);
+        --es-glass-fill: var(--es-glass-chrome-solid);
+        --es-glass-specular: none;
+        --es-glass-edge: none;
+        --es-glass-filter: none;
+    }
+}
+
+::selection {
+    background: rgba(232, 93, 76, 0.22);
+    color: #071a28;
+}
+
+:where(a, button, summary, [role='menuitem'], [role='tab'], [role='button']):focus-visible {
+    outline: 2px solid var(--es-coral);
+    outline-offset: 2px;
+}
+
+html[dir='rtl'] body {
+    font-family: "Noto Naskh Arabic", "DM Sans", sans-serif;
+}
+
+html[dir='rtl'] :is(.font-display, .es-title, .es-section-title, .es-show-hero-title, .es-auth-display, .es-pwa-banner-title, h1, h2, h3) {
+    font-family: "Noto Nastaliq Urdu", Fraunces, serif;
+    line-height: 1.9;
+}
+

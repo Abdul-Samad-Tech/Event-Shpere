@@ -1,0 +1,79 @@
+@layer components {
+    .es-stat {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--es-radius);
+        border: 1px solid var(--es-line);
+        background: linear-gradient(180deg, var(--es-surface), #f8fafc);
+        padding: 1.15rem 1.2rem;
+        box-shadow: var(--es-shadow-sm);
+    }
+
+    .es-stat p:first-child {
+        margin: 0;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--es-muted);
+    }
+
+    .dark .es-stat {
+        border-color: rgba(226, 232, 240, 0.1);
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.9), rgba(2, 6, 23, 0.95));
+    }
+
+    .es-chip {
+        display: inline-flex;
+        max-width: 100%;
+        align-items: center;
+        gap: 0.35rem;
+        overflow-wrap: anywhere;
+        white-space: normal;
+        border-radius: var(--es-radius-pill);
+        padding: 0.28rem 0.7rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: rgba(11, 61, 74, 0.08);
+        color: var(--es-teal);
+    }
+
+    .dark .es-chip {
+        background: rgba(45, 212, 191, 0.12);
+        color: #99f6e4;
+    }
+
+    .es-chip-coral {
+        background: rgba(232, 93, 76, 0.12);
+        color: var(--es-coral-deep);
+    }
+
+    .dark .es-chip-coral {
+        background: rgba(232, 93, 76, 0.18);
+        color: #fecaca;
+    }
+
+    .es-chip-ok {
+        background: rgba(13, 148, 136, 0.14);
+        color: #0f766e;
+    }
+
+    .es-chip-plain {
+        font-weight: 600;
+        letter-spacing: 0;
+        text-transform: none;
+    }
+
+    .es-chip-on-cover {
+        background: #fff;
+        color: #0b3d4a;
+    }
+
+    .es-chip-on-cover.es-chip-coral {
+        background: #fff;
+        color: var(--es-coral-deep);
+    }
+
+}

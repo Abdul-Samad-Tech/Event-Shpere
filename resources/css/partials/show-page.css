@@ -1,0 +1,226 @@
+.es-show-page {
+    padding-bottom: calc(9.5rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 1024px) {
+    .es-show-page {
+        padding-bottom: 3.25rem;
+    }
+}
+
+.es-show-dock {
+    inset-inline: 0.75rem;
+    bottom: calc(0.65rem + env(safe-area-inset-bottom));
+    z-index: 34;
+    border-width: 1px;
+    border-radius: 1.25rem;
+    padding: 0.75rem 0.85rem;
+}
+
+.es-show-panels {
+    touch-action: pan-y;
+}
+
+.es-show-swipe-hint {
+    margin: 0 0 0.65rem;
+}
+
+@media (min-width: 1024px) {
+    .es-show-swipe-hint {
+        display: none;
+    }
+}
+
+.es-show-live {
+    display: grid;
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--es-line, rgba(15, 23, 42, 0.08));
+    border-radius: 1.25rem;
+    background: #fff;
+    padding: 1rem;
+}
+
+.dark .es-show-live {
+    border-color: rgba(226, 232, 240, 0.12);
+    background: #071a28;
+}
+
+.es-show-live-kicker {
+    margin: 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #e85d4c;
+}
+
+.es-show-live-title {
+    margin: 0.2rem 0 0;
+    font-family: Fraunces, ui-serif, Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #071a28;
+}
+
+.dark .es-show-live-title {
+    color: #f0fdfa;
+}
+
+.es-show-live-link {
+    display: inline-block;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+.es-show-live-note {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: #0f172a;
+}
+
+.dark .es-show-live-note {
+    color: #e2e8f0;
+}
+
+.es-fit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0.75rem;
+}
+
+.es-fit-reason {
+    margin: 0;
+    min-width: 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #0f172a;
+}
+
+.dark .es-fit-reason {
+    color: #e2e8f0;
+}
+
+.es-going-title {
+    margin: 0;
+    font-family: Fraunces, ui-serif, Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #071a28;
+}
+
+.dark .es-going-title {
+    color: #f0fdfa;
+}
+
+.es-going-empty {
+    margin: 0.45rem 0 0;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+.dark .es-going-empty {
+    color: #e2e8f0;
+}
+
+.es-going-stack {
+    display: flex;
+    margin: 0.7rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.es-going-stack li + li {
+    margin-inline-start: -0.55rem;
+}
+
+.es-going-avatar {
+    display: inline-flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 2px solid #fff;
+    border-radius: 9999px;
+    background: #0b3d4a;
+    color: #f0fdfa;
+    font-size: 0.72rem;
+    font-weight: 700;
+    object-fit: cover;
+}
+
+.dark .es-going-avatar {
+    border-color: #071a28;
+    background: #134e4a;
+}
+
+.es-show-related {
+    margin-top: 2.5rem;
+}
+
+.es-show-related-list {
+    display: grid;
+    gap: 0.65rem;
+    margin: 0.85rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 768px) {
+    .es-show-related-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.es-show-related-list a {
+    display: flex;
+    min-height: 4.5rem;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.35rem;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 1rem;
+    background: #fff;
+    padding: 0.85rem 1rem;
+    font-weight: 700;
+    color: #071a28;
+}
+
+.dark .es-show-related-list a {
+    border-color: rgba(226, 232, 240, 0.12);
+    background: #071a28;
+    color: #f0fdfa;
+}
+
+.es-show-related-when {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.dark .es-show-related-when {
+    color: #e2e8f0;
+}
+
+.es-show-dock :focus-visible,
+.es-show-live-link:focus-visible,
+.es-show-related-list a:focus-visible,
+.es-show-tab:focus-visible {
+    outline: 2px solid #e85d4c;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .es-show-hero-media {
+        transform: none !important;
+        inset: 0 !important;
+    }
+
+    .es-show-panels {
+        touch-action: auto;
+    }
+}

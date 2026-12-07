@@ -1,0 +1,126 @@
+@layer components {
+    .es-brand-logo-wrap {
+        position: relative;
+        display: inline-flex;
+        max-width: 100%;
+        align-items: center;
+        justify-content: center;
+        isolation: isolate;
+        overflow: hidden;
+    }
+
+    .es-brand-logo-wrap::after {
+        content: '';
+        position: absolute;
+        inset: -30% -50%;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0;
+        background: linear-gradient(
+            115deg,
+            transparent 38%,
+            rgba(255, 248, 220, 0.18) 46%,
+            rgba(255, 255, 255, 0.62) 50%,
+            rgba(212, 175, 55, 0.28) 54%,
+            transparent 62%
+        );
+        transform: translateX(-85%) rotate(12deg);
+    }
+
+    .es-brand-logo {
+        display: block;
+        width: auto;
+        max-width: 14rem;
+        object-fit: contain;
+        object-position: center;
+        background: transparent;
+        transform-origin: 50% 42%;
+        transition: filter 0.4s ease;
+        will-change: transform;
+    }
+
+    a:is(:hover, :focus-visible) .es-brand-logo,
+    .es-brand-logo-wrap:hover .es-brand-logo {
+        filter: drop-shadow(0 10px 16px rgba(7, 26, 40, 0.22)) drop-shadow(0 0 12px rgba(201, 162, 39, 0.42));
+        animation: es-logo-orbit 1.35s ease-in-out infinite;
+    }
+
+    a:is(:hover, :focus-visible) .es-brand-logo-wrap::after,
+    .es-brand-logo-wrap:hover::after {
+        animation: es-logo-shine 0.9s ease;
+    }
+
+    .es-brand-logo--nav {
+        height: 3.15rem;
+        max-width: 7.5rem;
+    }
+
+    .es-brand-logo--footer {
+        height: 5rem;
+        max-width: 16rem;
+    }
+
+    .es-brand-logo--hero {
+        height: 5.5rem;
+        max-width: 16rem;
+    }
+
+    .es-brand-logo--auth {
+        height: 8.75rem;
+        max-width: 22rem;
+        background: transparent;
+        padding: 0;
+        border-radius: 0;
+        box-shadow: none;
+        filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.28));
+    }
+
+    .es-brand-logo--mark {
+        height: 9rem;
+        max-width: 18rem;
+    }
+
+    @media (min-width: 640px) {
+        .es-brand-logo--nav {
+            height: 4.25rem;
+            max-width: 11rem;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .es-brand-logo--nav {
+            height: 5rem;
+            max-width: 14rem;
+        }
+    }
+
+    .es-user-chip {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        padding: 0;
+        transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .es-user-chip:hover,
+    .es-nav-icon.is-active {
+        border-color: var(--es-glass-accent);
+        color: var(--es-glass-accent);
+    }
+
+    .es-avatar {
+        display: inline-flex;
+        height: 1.55rem;
+        width: 1.55rem;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9999px;
+        background: #0b3d4a;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #fff;
+    }
+
+}

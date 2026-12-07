@@ -1,0 +1,483 @@
+@layer components {
+    .es-auth-stage {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-x: clip;
+        background: var(--es-surface-base);
+        color: var(--es-ink);
+    }
+
+    .es-auth-scene {
+        position: relative;
+        height: auto;
+        padding: 7rem 1.15rem 4.6rem;
+        background-color: var(--es-navy);
+        background-position: center 42%;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    .es-auth-scene-shade {
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(180deg, rgba(6, 14, 24, 0.38) 0%, rgba(6, 14, 24, 0.05) 38%, rgba(6, 14, 24, 0.62) 100%),
+            linear-gradient(90deg, rgba(6, 14, 24, 0.28), transparent 46%);
+    }
+
+    .es-auth-scene-logo {
+        position: absolute;
+        z-index: 2;
+        top: 1.15rem;
+        inset-inline-start: 1.15rem;
+    }
+
+    .es-auth-scene .es-brand-logo,
+    .dark .es-auth-scene .es-brand-logo {
+        height: 4.6rem;
+        max-width: 9.5rem;
+        background: transparent;
+        padding: 0;
+        border-radius: 0;
+        box-shadow: none;
+        mix-blend-mode: screen;
+        filter: none;
+    }
+
+    .es-auth-scene a:is(:hover, :focus-visible) .es-brand-logo,
+    .es-auth-scene .es-brand-logo-wrap:hover .es-brand-logo {
+        animation: none;
+        filter: none;
+    }
+
+    .es-auth-scene-copy {
+        position: relative;
+        z-index: 2;
+        max-width: 34rem;
+        color: #fff;
+    }
+
+    .es-auth-eyebrow {
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.82);
+    }
+
+    .es-auth-display {
+        margin-top: 0.7rem;
+        max-width: 16ch;
+        font-family: Fraunces, ui-serif, serif;
+        font-size: clamp(2.7rem, 8vw, 5.1rem);
+        font-weight: 500;
+        line-height: 0.9;
+        letter-spacing: -0.025em;
+        color: #fff;
+    }
+
+    .es-auth-display em {
+        font-family: Fraunces, ui-serif, serif;
+        font-style: italic;
+        font-weight: 600;
+        font-size: 1.05em;
+        color: var(--es-coral);
+        padding-right: 0.12em;
+    }
+
+    .es-auth-scene-body {
+        margin-top: 0.9rem;
+        max-width: 22rem;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.86);
+    }
+
+    .es-auth-signoff {
+        margin-top: 0.85rem;
+        font-family: Fraunces, ui-serif, serif;
+        font-style: italic;
+        font-size: clamp(1.8rem, 4vw, 2.7rem);
+        line-height: 1;
+        color: #fff;
+    }
+
+    .es-auth-sheet {
+        display: none;
+    }
+
+    .es-auth-tools {
+        position: absolute;
+        z-index: 4;
+        top: 1rem;
+        inset-inline-end: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .es-auth-stage-main {
+        position: relative;
+        z-index: 3;
+        width: min(28.5rem, calc(100% - 1.25rem));
+        margin: -3.25rem auto 1.5rem;
+    }
+
+    .es-signin-card {
+        border-radius: var(--es-radius-4);
+        background: var(--es-surface-raised);
+        padding: 1.65rem 1.35rem 1.45rem;
+        color: var(--es-ink);
+        box-shadow: var(--es-shadow-3);
+    }
+
+    .dark .es-signin-card {
+        background: var(--es-surface-raised);
+        color: var(--es-ink);
+    }
+
+    .es-signin-kicker {
+        font-size: 0.66rem;
+        font-weight: 600;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: var(--es-muted);
+    }
+
+    .es-signin-title {
+        margin-top: 0.35rem;
+        font-family: Fraunces, ui-serif, serif;
+        font-size: clamp(2.15rem, 5vw, 2.8rem);
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        color: var(--es-ink);
+    }
+
+    .dark .es-signin-title {
+        color: var(--es-ink);
+    }
+
+    .es-signin-title em {
+        font-family: Fraunces, ui-serif, serif;
+        font-style: italic;
+        font-weight: 600;
+        font-size: 1.18em;
+        color: var(--es-coral);
+        padding-left: 0.12em;
+    }
+
+    .es-role-label {
+        margin-top: 1.15rem;
+        margin-bottom: 0.55rem;
+        font-size: 0.64rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--es-muted);
+    }
+
+    .es-role-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
+    }
+
+    .es-role-pill {
+        min-width: 0;
+        border-radius: 999px;
+        border: 1px solid rgba(28, 25, 23, 0.16);
+        background: #fff;
+        padding: 0.62rem 0.4rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--es-ink);
+        transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .es-role-pill:hover {
+        border-color: var(--es-coral);
+        color: var(--es-coral-strong);
+        box-shadow: 0 8px 18px -14px rgba(201, 150, 58, 0.9);
+    }
+
+    .es-role-pill:disabled {
+        opacity: 0.6;
+    }
+
+    .es-signin-card .es-label,
+    .dark .es-signin-card .es-label {
+        color: var(--es-muted);
+        font-weight: 600;
+        letter-spacing: 0.14em;
+    }
+
+    .es-line-field {
+        margin-top: 0.95rem;
+    }
+
+    .es-line-control {
+        position: relative;
+    }
+
+    .es-signin-card .es-control,
+    .dark .es-signin-card .es-control {
+        border: 0;
+        border-bottom: 1px solid rgba(28, 25, 23, 0.16);
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        padding: 0.55rem 1.8rem 0.55rem 0;
+        color: var(--es-ink);
+    }
+
+    .es-signin-card .es-control:hover,
+    .es-signin-card .es-control:focus,
+    .dark .es-signin-card .es-control:hover,
+    .dark .es-signin-card .es-control:focus {
+        border-color: var(--es-coral);
+        background: transparent;
+        box-shadow: none;
+        color: var(--es-ink);
+    }
+
+    .es-line-icon {
+        position: absolute;
+        right: 0;
+        top: 50%;
+        display: inline-flex;
+        height: 1.7rem;
+        width: 1.7rem;
+        align-items: center;
+        justify-content: center;
+        transform: translateY(-50%);
+        color: var(--es-muted);
+        background: transparent;
+        border: 0;
+        padding: 0;
+    }
+
+    .es-signin-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-top: 0.95rem;
+        font-size: 0.84rem;
+        color: var(--es-muted);
+    }
+
+    .es-signin-row a {
+        font-weight: 600;
+        color: var(--es-ink);
+    }
+
+    .es-signin-row a:hover {
+        color: var(--es-coral);
+    }
+
+    .es-signin-card input[type="checkbox"] {
+        accent-color: var(--es-coral);
+    }
+
+    .es-signin-submit {
+        margin-top: 1.15rem;
+        display: inline-flex;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        border: 0;
+        border-radius: 999px;
+        background: var(--es-coral-strong);
+        padding: 0.9rem 1.2rem;
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        color: #fff;
+        box-shadow: var(--es-shadow-2);
+        transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .es-signin-submit:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.04);
+    }
+
+    .es-signin-submit:disabled {
+        opacity: 0.7;
+    }
+
+    .es-or {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin: 1.15rem 0 0.85rem;
+        color: var(--es-muted);
+        font-size: 0.64rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+    }
+
+    .es-or::before,
+    .es-or::after {
+        content: "";
+        height: 1px;
+        flex: 1;
+        background: rgba(28, 25, 23, 0.12);
+    }
+
+    .es-google-pill {
+        display: inline-flex;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        border-radius: 999px;
+        border: 1px solid rgba(28, 25, 23, 0.14);
+        background: #fff;
+        padding: 0.72rem 1rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--es-ink);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .es-google-pill:hover {
+        border-color: var(--es-coral);
+        box-shadow: 0 10px 24px -18px rgba(28, 25, 23, 0.6);
+    }
+
+    .dark .es-google-pill {
+        background: #fff;
+        color: var(--es-ink);
+        border-color: rgba(28, 25, 23, 0.14);
+    }
+
+    .es-signin-foot {
+        margin-top: 0.95rem;
+        text-align: center;
+        font-size: 0.84rem;
+        color: var(--es-muted);
+    }
+
+    .es-signin-foot a {
+        font-weight: 600;
+        color: #0b3d4a;
+    }
+
+    .es-signin-foot a:hover {
+        color: var(--es-coral);
+    }
+
+    @media (min-width: 1024px) {
+        .es-auth-scene {
+            position: absolute;
+            inset: 0;
+            height: auto;
+            min-height: 100%;
+            padding: 0;
+        }
+
+        .es-auth-sheet {
+            display: block;
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: var(--es-surface-base);
+            clip-path: polygon(58% 0, 100% 0, 100% 100%, 40% 100%);
+        }
+
+        html[dir='rtl'] .es-auth-sheet {
+            clip-path: polygon(0 0, 42% 0, 60% 100%, 0 100%);
+        }
+
+        .es-auth-scene-logo {
+            top: 1.75rem;
+            inset-inline-start: 2.25rem;
+        }
+
+        .es-auth-scene .es-brand-logo,
+        .dark .es-auth-scene .es-brand-logo {
+            height: 5.4rem;
+            max-width: 11rem;
+        }
+
+        .es-auth-scene-copy {
+            position: absolute;
+            inset-inline-start: 2.6rem;
+            inset-inline-end: auto;
+            bottom: 3.2rem;
+            width: min(30rem, 34vw);
+        }
+
+        .es-auth-tools {
+            top: 1.4rem;
+            inset-inline-end: 1.6rem;
+        }
+
+        .es-auth-stage-main {
+            position: absolute;
+            top: 50%;
+            inset-inline-end: max(2.5rem, 5vw);
+            width: min(27.5rem, 34vw);
+            max-height: calc(100dvh - 2rem);
+            margin: 0;
+            overflow-y: auto;
+            transform: translateY(-50%);
+            scrollbar-width: none;
+        }
+
+        .es-auth-stage-main::-webkit-scrollbar {
+            display: none;
+        }
+
+        .es-signin-card {
+            padding: 1.85rem 1.7rem 1.55rem;
+        }
+    }
+
+    .es-nav-link::after {
+        content: '';
+        position: absolute;
+        left: 0.75rem;
+        right: 0.75rem;
+        bottom: 0.35rem;
+        height: 2px;
+        border-radius: 9999px;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 0.25s ease;
+        opacity: 0.85;
+    }
+
+    .es-nav-link:hover::after,
+    .es-nav-link.is-active::after {
+        transform: scaleX(1);
+    }
+
+    .es-stagger > .es-stagger-item {
+        animation: rise-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .es-stagger > .es-stagger-item:nth-child(1) { animation-delay: 0.05s; }
+    .es-stagger > .es-stagger-item:nth-child(2) { animation-delay: 0.1s; }
+    .es-stagger > .es-stagger-item:nth-child(3) { animation-delay: 0.15s; }
+    .es-stagger > .es-stagger-item:nth-child(4) { animation-delay: 0.2s; }
+    .es-stagger > .es-stagger-item:nth-child(5) { animation-delay: 0.25s; }
+    .es-stagger > .es-stagger-item:nth-child(6) { animation-delay: 0.3s; }
+    .es-stagger > .es-stagger-item:nth-child(7) { animation-delay: 0.35s; }
+    .es-stagger > .es-stagger-item:nth-child(8) { animation-delay: 0.4s; }
+
+    .es-event-cover img {
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover;
+        object-position: center;
+    }
+
+}

@@ -1,0 +1,370 @@
+.es-lab-stage {
+    --lab-bg: #f4f7f7;
+    --lab-surface: #ffffff;
+    --lab-ink: #071a28;
+    --lab-muted: #64748b;
+    --lab-line: rgba(11, 61, 74, 0.14);
+    --lab-shadow: 0 10px 28px -18px rgba(7, 26, 40, 0.35);
+    color: var(--lab-ink);
+    background: var(--lab-bg);
+    border-radius: var(--es-radius-lg);
+}
+
+.es-lab-stage.is-dark {
+    --lab-bg: #071a28;
+    --lab-surface: #0c1824;
+    --lab-ink: #f0fdfa;
+    --lab-muted: #94a3b8;
+    --lab-line: rgba(240, 253, 250, 0.16);
+    --lab-shadow: 0 16px 36px -24px rgba(0, 0, 0, 0.55);
+}
+
+.es-lab-viewport {
+    max-height: 22rem;
+    overflow: auto;
+    padding: 0.75rem;
+    border-radius: var(--es-radius-lg);
+    background: var(--lab-bg);
+}
+
+.es-lab-bento {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+}
+
+.es-lab-nav,
+.es-lab-pass,
+.es-lab-card-wide,
+.es-lab-dial {
+    grid-column: 1 / -1;
+}
+
+.es-lab-nav {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.55rem 0.7rem;
+}
+
+.es-lab-brand {
+    font-family: Fraunces, serif;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.es-lab-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.es-lab-card,
+.es-lab-stat,
+.es-lab-pass,
+.es-lab-nav,
+.es-lab-dial {
+    border-radius: var(--es-radius);
+}
+
+.es-lab-card,
+.es-lab-stat,
+.es-lab-pass,
+.es-lab-dial {
+    padding: 0.75rem;
+}
+
+.es-lab-kicker {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--es-coral-strong);
+}
+
+.es-lab-title {
+    margin-top: 0.2rem;
+    font-family: Fraunces, serif;
+    font-size: 1.05rem;
+    line-height: 1.25;
+}
+
+.es-lab-meta {
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--lab-muted);
+}
+
+.es-lab-stat p {
+    min-width: 0;
+}
+
+.es-lab-stat strong {
+    display: block;
+    font-family: Fraunces, serif;
+    font-size: 1.35rem;
+}
+
+.es-lab-stat span {
+    font-size: 0.72rem;
+    color: var(--lab-muted);
+}
+
+.es-lab-pass {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.es-lab-pass-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.es-lab-liquid {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--es-coral-strong);
+}
+
+.es-lab-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 2.7rem;
+    height: 1.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--lab-line);
+    background: var(--lab-surface);
+}
+
+.es-lab-switch-knob {
+    width: 1.05rem;
+    height: 1.05rem;
+    margin-inline-start: 0.18rem;
+    border-radius: 999px;
+    background: var(--es-teal);
+    transition: margin-inline-start var(--es-duration-standard) var(--es-ease-standard);
+}
+
+.es-lab-switch.is-on .es-lab-switch-knob {
+    margin-inline-start: 1.35rem;
+    background: var(--es-coral-strong);
+}
+
+.es-lab-dial {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.es-lab-dial-face {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 999px;
+    background: conic-gradient(var(--es-coral) calc(var(--fill) * 1%), var(--lab-line) 0);
+}
+
+.es-lab-dial input[type='range'] {
+    width: 100%;
+    accent-color: var(--es-coral-strong);
+}
+
+.es-lab-quiet .es-lab-card,
+.es-lab-quiet .es-lab-stat,
+.es-lab-quiet .es-lab-pass,
+.es-lab-quiet .es-lab-nav,
+.es-lab-quiet .es-lab-dial {
+    background: var(--lab-surface);
+    border: 1px solid var(--lab-line);
+    box-shadow: var(--lab-shadow);
+}
+
+.es-lab-glass .es-lab-viewport,
+.es-lab-tactile .es-lab-viewport {
+    background:
+        radial-gradient(ellipse at 8% 0%, rgba(232, 93, 76, 0.38), transparent 46%),
+        radial-gradient(ellipse at 100% 12%, rgba(14, 79, 95, 0.55), transparent 42%),
+        var(--lab-bg);
+}
+
+.es-lab-glass .es-lab-card,
+.es-lab-glass .es-lab-stat,
+.es-lab-glass .es-lab-pass,
+.es-lab-glass .es-lab-nav,
+.es-lab-glass .es-lab-dial,
+.es-lab-tactile .es-lab-card,
+.es-lab-tactile .es-lab-stat,
+.es-lab-tactile .es-lab-nav,
+.es-lab-tactile .es-lab-dial {
+    background: color-mix(in srgb, white 58%, transparent);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), var(--lab-shadow);
+    -webkit-backdrop-filter: blur(var(--es-glass-blur));
+    backdrop-filter: blur(var(--es-glass-blur));
+}
+
+.es-lab-stage.is-dark.es-lab-glass .es-lab-card,
+.es-lab-stage.is-dark.es-lab-glass .es-lab-stat,
+.es-lab-stage.is-dark.es-lab-glass .es-lab-pass,
+.es-lab-stage.is-dark.es-lab-glass .es-lab-nav,
+.es-lab-stage.is-dark.es-lab-glass .es-lab-dial,
+.es-lab-stage.is-dark.es-lab-tactile .es-lab-card,
+.es-lab-stage.is-dark.es-lab-tactile .es-lab-stat,
+.es-lab-stage.is-dark.es-lab-tactile .es-lab-nav,
+.es-lab-stage.is-dark.es-lab-tactile .es-lab-dial {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), var(--lab-shadow);
+}
+
+.es-lab-tactile .es-lab-switch {
+    border: 0;
+    background: linear-gradient(#d5dee3, #8ea0a8);
+    box-shadow: inset 0 2px 4px rgba(7, 26, 40, 0.45), inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.es-lab-tactile .es-lab-switch-knob {
+    background: radial-gradient(circle at 35% 30%, #fff, #d7dee3 46%, #8b99a3);
+    box-shadow: 0 2px 3px rgba(7, 26, 40, 0.4), inset 0 1px 0 #fff;
+}
+
+.es-lab-tactile .es-lab-dial-face {
+    box-shadow:
+        inset 0 3px 6px rgba(7, 26, 40, 0.35),
+        inset 0 -2px 0 rgba(255, 255, 255, 0.45),
+        0 1px 0 rgba(255, 255, 255, 0.7);
+    border: 3px solid #c5d0d4;
+}
+
+.es-lab-tactile .es-lab-dial input[type='range'] {
+    height: 0.7rem;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(#8ea0a8, #e7eef1);
+    box-shadow: inset 0 2px 4px rgba(7, 26, 40, 0.45), inset 0 -1px 0 rgba(255, 255, 255, 0.8);
+    appearance: none;
+}
+
+.es-lab-tactile .es-lab-dial input[type='range']::-webkit-slider-thumb {
+    width: 1.2rem;
+    height: 1.2rem;
+    border: 0;
+    border-radius: 999px;
+    background: radial-gradient(circle at 35% 30%, #fff, #d7dee3 46%, #8b99a3);
+    box-shadow: 0 2px 3px rgba(7, 26, 40, 0.4), inset 0 1px 0 #fff;
+    appearance: none;
+}
+
+.es-lab-tactile .es-lab-dial input[type='range']::-moz-range-thumb {
+    width: 1.2rem;
+    height: 1.2rem;
+    border: 0;
+    border-radius: 999px;
+    background: radial-gradient(circle at 35% 30%, #fff, #d7dee3 46%, #8b99a3);
+    box-shadow: 0 2px 3px rgba(7, 26, 40, 0.4), inset 0 1px 0 #fff;
+}
+
+.es-lab-tactile .es-lab-pass {
+    background: color-mix(in srgb, var(--lab-surface) 82%, transparent);
+    border: 1px dashed var(--lab-line);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    -webkit-backdrop-filter: blur(var(--es-glass-blur));
+    backdrop-filter: blur(var(--es-glass-blur));
+    -webkit-mask: radial-gradient(circle at 0 16px, transparent 8px, #000 9px) 0 0 / 100% 32px repeat-y;
+    mask: radial-gradient(circle at 0 16px, transparent 8px, #000 9px) 0 0 / 100% 32px repeat-y;
+}
+
+html[dir='rtl'] .es-lab-tactile .es-lab-pass {
+    -webkit-mask: radial-gradient(circle at 100% 16px, transparent 8px, #000 9px) 0 0 / 100% 32px repeat-y;
+    mask: radial-gradient(circle at 100% 16px, transparent 8px, #000 9px) 0 0 / 100% 32px repeat-y;
+}
+
+.es-lab-tactile .es-lab-liquid {
+    position: relative;
+    overflow: hidden;
+    color: var(--lab-ink);
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.16) 42%, rgba(232, 93, 76, 0.28));
+    border: 1px solid rgba(255, 255, 255, 0.62);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        inset 0 -8px 14px rgba(232, 93, 76, 0.28),
+        0 8px 18px rgba(7, 26, 40, 0.16);
+    -webkit-backdrop-filter: blur(var(--es-glass-blur-sm));
+    backdrop-filter: blur(var(--es-glass-blur-sm));
+}
+
+.es-lab-tactile .es-lab-liquid::after {
+    content: '';
+    position: absolute;
+    inset: 12% 16% auto;
+    height: 42%;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .es-lab-tactile .es-lab-liquid::after {
+        animation: es-lab-sheen var(--es-duration-expressive) var(--es-ease-expressive) infinite alternate;
+    }
+}
+
+@keyframes es-lab-sheen {
+    from {
+        transform: translateX(-12%);
+    }
+
+    to {
+        transform: translateX(12%);
+    }
+}
+
+@media (max-width: 1023px) {
+    .es-lab-pane:not(.is-active) {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .es-lab-switch-knob,
+    .es-lab-liquid::after {
+        transition: none;
+        animation: none;
+    }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .es-lab-glass .es-lab-card,
+    .es-lab-glass .es-lab-stat,
+    .es-lab-glass .es-lab-pass,
+    .es-lab-glass .es-lab-nav,
+    .es-lab-glass .es-lab-dial,
+    .es-lab-tactile .es-lab-card,
+    .es-lab-tactile .es-lab-stat,
+    .es-lab-tactile .es-lab-nav,
+    .es-lab-tactile .es-lab-dial,
+    .es-lab-tactile .es-lab-pass,
+    .es-lab-tactile .es-lab-liquid {
+        background: var(--es-surface-glass-solid);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+.es-lab-stage :focus-visible {
+    outline: 2px solid var(--es-coral);
+    outline-offset: 2px;
+}

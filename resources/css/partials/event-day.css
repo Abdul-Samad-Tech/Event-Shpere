@@ -1,0 +1,102 @@
+.es-event-day {
+    min-width: 0;
+    margin-bottom: 1.5rem;
+}
+
+.es-event-day-grid {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.es-event-day-pass {
+    min-width: 0;
+    padding: 1rem;
+}
+
+.es-event-day-pass-frame {
+    min-height: min(70vh, 36rem);
+    display: grid;
+    place-items: center;
+}
+
+.es-event-day-pass-frame .es-pass,
+.es-event-day-pass-frame [data-pass] {
+    width: min(100%, 22rem);
+}
+
+.es-event-day-meta,
+.es-event-day-queue,
+.es-event-day-map {
+    min-width: 0;
+}
+
+.es-event-day-now {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.es-event-day-kicker {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.dark .es-event-day-kicker {
+    color: #94a3b8;
+}
+
+.es-event-day-value {
+    margin: 0.2rem 0 0;
+    color: #071a28;
+    font-family: Fraunces, Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.dark .es-event-day-value {
+    color: #f0fdfa;
+}
+
+.es-event-day-note {
+    margin: 0;
+    color: #334155;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.dark .es-event-day-note {
+    color: #e2e8f0;
+}
+
+.es-event-day-offline {
+    margin-top: 0.75rem;
+    color: #0b3d4a;
+    font-size: 0.8rem;
+    font-weight: 650;
+}
+
+.dark .es-event-day-offline {
+    color: #99f6e4;
+}
+
+@media (min-width: 1024px) {
+    .es-event-day-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        align-items: start;
+    }
+
+    .es-event-day-pass {
+        grid-row: span 2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .es-event-day * {
+        transition: none !important;
+        animation: none !important;
+    }
+}

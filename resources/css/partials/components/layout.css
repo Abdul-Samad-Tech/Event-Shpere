@@ -1,0 +1,88 @@
+@layer components {
+    .es-page {
+        margin-inline: auto;
+        width: 100%;
+        max-width: 80rem;
+        padding: 2.5rem 1rem 6rem;
+    }
+
+    @media (min-width: 640px) {
+        .es-page {
+            padding-inline: 1.5rem;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .es-page {
+            padding-inline: 2rem;
+        }
+    }
+
+    .es-page-narrow {
+        max-width: 42rem;
+    }
+
+    .es-page-head {
+        margin-bottom: 2rem;
+    }
+
+    .es-page-head-tight {
+        margin-bottom: 1rem;
+    }
+
+    .es-browse-hint {
+        margin: 0.5rem 0 0;
+        font-size: 0.75rem;
+        line-height: 1.4;
+        color: var(--es-muted);
+    }
+
+    .es-kicker {
+        margin: 0;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #e85d4c;
+    }
+
+    .es-title {
+        margin: 0.45rem 0 0;
+        font-family: Fraunces, ui-serif, serif;
+        font-size: clamp(1.85rem, 3vw, 2.5rem);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+        color: #042f2e;
+    }
+
+    .dark .es-title {
+        color: #f0fdfa;
+    }
+
+    .es-lede {
+        margin: 0.6rem 0 0;
+        max-width: 40rem;
+        font-size: 0.975rem;
+        line-height: 1.65;
+        color: #64748b;
+    }
+
+    .es-section {
+        margin-top: 2.5rem;
+    }
+
+    .es-section-title {
+        margin: 0;
+        font-family: Fraunces, ui-serif, serif;
+        font-size: 1.25rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: #042f38;
+    }
+
+    .dark .es-section-title {
+        color: #f0fdfa;
+    }
+
+}

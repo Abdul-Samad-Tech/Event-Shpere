@@ -1,0 +1,23 @@
+{
+    "name": "EventSphere",
+    "short_name": "EventSphere",
+    "description": "Campus events, Tap & Go check-in, and live tickets.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#071a28",
+    "theme_color": "#0b3d4a",
+    "icons": [
+        {
+            "src": "/images/brand/eventsphere-logo.png",
+            "sizes": "1024x558",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/icons/icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ]
+}

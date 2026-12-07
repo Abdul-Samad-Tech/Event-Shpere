@@ -1,0 +1,34 @@
+.fi-header-heading,
+.fi-simple-header-heading {
+    font-family: Fraunces, Georgia, serif;
+    letter-spacing: -0.02em;
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    box-shadow: inset 3px 0 0 #e85d4c;
+}
+
+.fi-topbar {
+    border-bottom: 1px solid rgba(11, 61, 74, 0.12);
+}
+
+.dark .fi-topbar {
+    border-bottom-color: rgba(240, 253, 250, 0.12);
+}
+
+.fi-btn {
+    border-radius: 0.85rem;
+}
+
+.fi-logo {
+    width: auto;
+    max-width: 13.5rem;
+    object-fit: contain;
+    object-position: center;
+}
+
+.dark .fi-logo {
+    background: #fff;
+    border-radius: 0.85rem;
+    padding: 0.2rem 0.45rem;
+}

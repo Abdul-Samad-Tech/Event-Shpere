@@ -1,0 +1,267 @@
+@keyframes es-logo-orbit {
+    0%,
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+    25% {
+        transform: scale(1.1) rotate(-11deg);
+    }
+    50% {
+        transform: scale(1.05) rotate(0deg);
+    }
+    75% {
+        transform: scale(1.1) rotate(11deg);
+    }
+}
+
+@keyframes es-logo-shine {
+    0% {
+        opacity: 0;
+        transform: translateX(-85%) rotate(12deg);
+    }
+    18% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(85%) rotate(12deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .es-brand-logo,
+    .es-brand-logo-wrap::after {
+        animation: none !important;
+        transition: none !important;
+        filter: none !important;
+        transform: none !important;
+    }
+}
+
+@keyframes live-dot {
+    0% {
+        box-shadow: 0 0 0 0 rgba(232, 93, 76, 0.55);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(232, 93, 76, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(232, 93, 76, 0);
+    }
+}
+
+@keyframes meteor {
+    0% {
+        opacity: 0;
+        transform: rotate(-35deg) translateX(0);
+    }
+    8% {
+        opacity: 1;
+    }
+    70% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: rotate(-35deg) translateX(-520px) translateY(320px);
+    }
+}
+
+@keyframes shiny-text {
+    0% {
+        background-position: 120% center;
+    }
+    100% {
+        background-position: -120% center;
+    }
+}
+
+@keyframes ripple {
+    from {
+        transform: scale(0);
+        opacity: 0.55;
+    }
+    to {
+        transform: scale(1);
+        opacity: 0;
+    }
+}
+
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes aurora {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.55;
+    }
+    100% {
+        transform: translate(18px, -14px) scale(1.12);
+        opacity: 0.85;
+    }
+}
+
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes page-enter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .es-ticket-foil:not(.is-liquid)::after {
+        animation: es-liquid-sweep 4.8s ease-in-out infinite;
+    }
+}
+
+@keyframes es-liquid-sweep {
+    0%,
+    12% {
+        transform: translateX(-160%);
+    }
+
+    55%,
+    100% {
+        transform: translateX(320%);
+    }
+}
+
+@keyframes accent-flow {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 200% 50%;
+    }
+}
+
+@keyframes es-shimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes grid-pulse {
+    0%,
+    100% {
+        opacity: 0.12;
+    }
+    50% {
+        opacity: 0.4;
+    }
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes es-badge-in {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .es-shine,
+    .es-meteor,
+    .es-ripple-wave,
+    .es-marquee-track,
+    .es-float,
+    .es-aurora,
+    .es-page-enter,
+    .es-grid-cell,
+    .es-stagger > .es-stagger-item,
+    .es-pass-foil,
+    .es-pass-foil::after,
+    .es-ticket-foil,
+    .es-ticket-foil::after,
+    .es-pass-inner,
+    .es-slide-knob,
+    .es-show-hero-media,
+    .es-live-dot,
+    .es-skeleton::after,
+    .es-nav-skeleton,
+    .es-sheet-panel,
+    .es-discover-card,
+    .es-pull,
+    .es-tab,
+    .es-checkin-flash,
+    .es-btn,
+    .es-motion-sample,
+    .es-toast,
+    .es-level-fill,
+    .es-badge-celebrate-card,
+    .es-pwa-banner {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .es-show-hero-media {
+        transform: none !important;
+        inset: 0 !important;
+    }
+
+    .es-badge-celebrate-card {
+        opacity: 1;
+        transform: none;
+    }
+
+    .es-btn:hover,
+    .es-btn:active,
+    .es-tactile.is-down {
+        transform: none;
+    }
+
+    .es-shine {
+        color: inherit;
+        background: none;
+        -webkit-background-clip: unset;
+        background-clip: unset;
+    }
+
+    .es-bento-card:hover,
+    .es-ripple-btn:hover,
+    .es-btn:hover,
+    .es-list-row:hover {
+        transform: none;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+    }
+}
