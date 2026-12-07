@@ -140,6 +140,123 @@ final class HomeConstant
 
     public const LABEL_DEMO_VENUE = 'Main Auditorium';
 
+    public const LABEL_FEATURES_KICKER = 'Why EventSphere';
+
+    public const LABEL_FEATURES_TITLE = 'Everything a campus night needs.';
+
+    public const LABEL_FEAT_LIVE_SEATS = 'Live seats';
+
+    public const LABEL_FEAT_LIVE_SEATS_BODY = 'Capacity, waitlists and check-ins move in real time as people walk through the door.';
+
+    public const LABEL_FEAT_QR_PASS = 'Rotating QR pass';
+
+    public const LABEL_FEAT_QR_PASS_BODY = 'Every ticket rotates on the phone so a screenshot cannot be shared at the gate.';
+
+    public const LABEL_FEAT_VENUE_3D = 'Venue 3D';
+
+    public const LABEL_FEAT_VENUE_3D_BODY = 'Orbit the hall floor plan before you book — see every zone and seat.';
+
+    public const LABEL_FEAT_WAITLIST = 'Waitlist';
+
+    public const LABEL_FEAT_WAITLIST_BODY = 'A full room queues you automatically and moves you up the moment a seat frees.';
+
+    public const LABEL_FEAT_CERTIFICATES = 'Certificates';
+
+    public const LABEL_FEAT_CERTIFICATES_BODY = 'Attendance becomes a certificate you can download and anyone can verify.';
+
+    public const LABEL_FEAT_URDU_RTL = 'اردو + RTL';
+
+    public const LABEL_FEAT_URDU_RTL_BODY = 'The whole campus speaks Urdu — right-to-left, Nastaliq, one tap away.';
+
+    public const LABEL_VERIFY_NOW = 'Verify a certificate';
+
+    public const LABEL_VENUE_3D_CTA = 'See the venue';
+
+    public const LABEL_ROLES_KICKER = 'One campus, three lenses';
+
+    public const LABEL_ROLES_TITLE = 'Built for everyone on campus.';
+
+    public const LABEL_ROLE_STUDENT = 'Student';
+
+    public const LABEL_ROLE_ORGANIZER = 'Organizer';
+
+    public const LABEL_ROLE_ADMIN = 'Admin';
+
+    public const LABEL_ROLE_STUDENT_DESC = 'Find your people, claim a seat, and leave with proof you were there.';
+
+    public const LABEL_ROLE_ORGANIZER_DESC = 'Run the whole event from listing to recap without a stack of spreadsheets.';
+
+    public const LABEL_ROLE_ADMIN_DESC = 'Keep the campus calendar clean, safe and fair for every society.';
+
+    public const LABEL_ROLE_STUDENT_B1 = 'Claim a seat in one tap';
+
+    public const LABEL_ROLE_STUDENT_B2 = 'Carry a rotating QR pass';
+
+    public const LABEL_ROLE_STUDENT_B3 = 'Collect verifiable certificates';
+
+    public const LABEL_ROLE_ORGANIZER_B1 = 'Publish events in minutes';
+
+    public const LABEL_ROLE_ORGANIZER_B2 = 'Run door check-ins offline-first';
+
+    public const LABEL_ROLE_ORGANIZER_B3 = 'Watch the live pulse board';
+
+    public const LABEL_ROLE_ADMIN_B1 = 'Approve listings and societies';
+
+    public const LABEL_ROLE_ADMIN_B2 = 'Moderate the gallery queue';
+
+    public const LABEL_ROLE_ADMIN_B3 = 'Export attendance and audit trails';
+
+    public const LABEL_ROLE_STUDENT_CTA = 'Browse events';
+
+    public const LABEL_ROLE_ORGANIZER_CTA = 'Create an event';
+
+    public const LABEL_ROLE_ADMIN_CTA = 'Open dashboard';
+
+    public const LABEL_RAIL_TITLE = 'Happening & upcoming';
+
+    public const LABEL_CHIP_LIVE = 'Live now';
+
+    public const LABEL_BOOKMARK = 'Bookmark';
+
+    public const LABEL_BOOKMARKED = 'Bookmarked';
+
+    public const LABEL_SEATS_LEFT = 'seats left';
+
+    public const LABEL_SLIM_TITLE = 'Societies & leaders';
+
+    /**
+     * @return list<array{id: string, label: string, desc: string, bullets: list<string>, cta: string, ctaRoute: string}>
+     */
+    public static function roles(): array
+    {
+        return [
+            [
+                'id' => 'student',
+                'label' => self::LABEL_ROLE_STUDENT,
+                'desc' => self::LABEL_ROLE_STUDENT_DESC,
+                'bullets' => [self::LABEL_ROLE_STUDENT_B1, self::LABEL_ROLE_STUDENT_B2, self::LABEL_ROLE_STUDENT_B3],
+                'cta' => self::LABEL_ROLE_STUDENT_CTA,
+                'ctaRoute' => RouteConstant::EVENTS_INDEX,
+            ],
+            [
+                'id' => 'organizer',
+                'label' => self::LABEL_ROLE_ORGANIZER,
+                'desc' => self::LABEL_ROLE_ORGANIZER_DESC,
+                'bullets' => [self::LABEL_ROLE_ORGANIZER_B1, self::LABEL_ROLE_ORGANIZER_B2, self::LABEL_ROLE_ORGANIZER_B3],
+                'cta' => self::LABEL_ROLE_ORGANIZER_CTA,
+                'ctaRoute' => RouteConstant::EVENTS_CREATE,
+            ],
+            [
+                'id' => 'admin',
+                'label' => self::LABEL_ROLE_ADMIN,
+                'desc' => self::LABEL_ROLE_ADMIN_DESC,
+                'bullets' => [self::LABEL_ROLE_ADMIN_B1, self::LABEL_ROLE_ADMIN_B2, self::LABEL_ROLE_ADMIN_B3],
+                'cta' => self::LABEL_ROLE_ADMIN_CTA,
+                'ctaRoute' => RouteConstant::DASHBOARD,
+            ],
+        ];
+    }
+
     /**
      * @return list<string>
      */

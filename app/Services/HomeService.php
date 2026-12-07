@@ -28,7 +28,8 @@ final class HomeService
      *     leaders: Collection<int, User>,
      *     initialTab: string,
      *     canHost: bool,
-     *     signedIn: bool
+     *     signedIn: bool,
+     *     bookmarkedIds: list<int>
      * }
      */
     public function payload(?User $user): array
@@ -75,12 +76,24 @@ final class HomeService
             ];
         });
 
+        $eventIds = $shared['liveEvents']
+            ->pluck('id')
+            ->merge($shared['upcomingEvents']->pluck('id'));
+
+        $bookmarkedIds = $user === null
+            ? []
+            : $user->bookmarkedEvents()
+                ->whereIn('events.id', $eventIds)
+                ->pluck('events.id')
+                ->all();
+
         return [
             ...$shared,
             'canHost' => $user !== null && (
                 $user->hasRole(RoleConstant::ROLE_ORGANIZER) || $user->hasRole(RoleConstant::ROLE_ADMIN)
             ),
             'signedIn' => $user !== null,
+            'bookmarkedIds' => $bookmarkedIds,
         ];
     }
 
@@ -117,6 +130,14 @@ final class HomeService
             ->with([
                 'category:id,name',
                 'media' => fn ($media) => $media->where('collection_name', 'cover'),
+            ])
+            ->withCount([
+                'registrations as registered_count' => function (Builder $registrations): void {
+                    $registrations->whereIn('status', [
+                        RegistrationStatus::Registered,
+                        RegistrationStatus::Offered,
+                    ]);
+                },
             ])
             ->where('status', EventStatus::Approved);
     }

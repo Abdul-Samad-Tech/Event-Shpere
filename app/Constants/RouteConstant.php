@@ -40,6 +40,8 @@ final class RouteConstant
 
     public const EVENTS_ATTENDANCE_EXPORT = 'events.attendance.export';
 
+    public const EVENTS_BOOKMARK = 'events.bookmark';
+
     public const SCHEDULE = 'schedule';
 
     public const SCHEDULE_ICS = 'schedule.ics';

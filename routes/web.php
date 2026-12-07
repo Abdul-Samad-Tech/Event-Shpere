@@ -8,6 +8,7 @@ use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\CheckInSyncController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EventBookmarkController;
 use App\Http\Controllers\EventDayController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LegacyCertificateVerifyController;
@@ -72,6 +73,10 @@ Route::get('/events/{event:slug}/recap.png', RecapImageController::class)
 Route::view('/offline', 'offline')->name(RouteConstant::OFFLINE);
 
 Route::get('/events/{event:slug}', ShowEvent::class)->name(RouteConstant::EVENTS_SHOW);
+
+Route::post('/events/{event}/bookmark', EventBookmarkController::class)
+    ->middleware(['auth'])
+    ->name(RouteConstant::EVENTS_BOOKMARK);
 
 Route::get('/events/{event:slug}/venue-layout', [VenueLayoutController::class, 'show'])
     ->name(RouteConstant::EVENTS_VENUE_LAYOUT);

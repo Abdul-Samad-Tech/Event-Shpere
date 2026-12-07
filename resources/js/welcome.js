@@ -2,6 +2,7 @@ import './a11y/menu-key';
 import { bootLiquidGlass } from './ui/liquid-glass';
 import { bootShellChrome } from './ui/shell-chrome';
 import { bootHeroScene } from './welcome/hero-scene';
+import { registerBentoSpotlight } from './ui/bento-spotlight';
 
 bootLiquidGlass();
 bootShellChrome();
@@ -26,6 +27,7 @@ const bootAlpine = async () => {
         registerStagger(Alpine);
         registerTactile(Alpine);
         registerTilt(Alpine);
+        registerBentoSpotlight(Alpine);
     });
 
     window.Alpine = Alpine;
