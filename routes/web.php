@@ -8,6 +8,7 @@ use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\CheckInSyncController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DemoLoginController;
 use App\Http\Controllers\EventBookmarkController;
 use App\Http\Controllers\EventDayController;
 use App\Http\Controllers\HomeController;
@@ -81,6 +82,9 @@ Route::get('/events/{event:slug}', ShowEvent::class)->name(RouteConstant::EVENTS
 Route::post('/events/{event}/bookmark', EventBookmarkController::class)
     ->middleware(['auth'])
     ->name(RouteConstant::EVENTS_BOOKMARK);
+
+Route::post('/demo/login', DemoLoginController::class)
+    ->name(RouteConstant::DEMO_LOGIN);
 
 Route::get('/events/{event:slug}/venue-layout', [VenueLayoutController::class, 'show'])
     ->name(RouteConstant::EVENTS_VENUE_LAYOUT);

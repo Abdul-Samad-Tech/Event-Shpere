@@ -1,8 +1,7 @@
 <?php
 
-use App\Constants\RoleConstant;
 use App\Livewire\Forms\LoginForm;
-use App\Models\User;
+use App\Services\DemoLoginService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Validation\ValidationException;
@@ -32,12 +31,10 @@ new #[Layout('layouts.guest')] class extends Component
      */
     public function loginAsDemo(string $role): void
     {
-        $email = $this->demoAccounts()[$role]['email'] ?? null;
-        $user = is_string($email)
-            ? User::query()->where('email', $email)->first()
-            : null;
+        $demo = app(DemoLoginService::class);
+        $user = $demo->enabled() ? $demo->userForRole($role) : null;
 
-        if (! $user instanceof User || ! $user->hasRole($role)) {
+        if ($user === null) {
             throw ValidationException::withMessages([
                 'demo' => 'That demo account is not available. Seed the demo users and try again.',
             ]);
@@ -49,34 +46,17 @@ new #[Layout('layouts.guest')] class extends Component
         $this->redirect(route('dashboard', absolute: false), navigate: false);
     }
 
+    public function demoEnabled(): bool
+    {
+        return app(DemoLoginService::class)->enabled();
+    }
+
     /**
      * @return array<string, array{label: string, email: string, panel: string, detail: string, mark: string}>
      */
     public function demoAccounts(): array
     {
-        return [
-            RoleConstant::ROLE_ADMIN => [
-                'label' => 'Admin',
-                'email' => 'admin@eventsphere.test',
-                'panel' => 'Admin panel',
-                'detail' => 'Campus control, users, and approvals',
-                'mark' => 'A',
-            ],
-            RoleConstant::ROLE_ORGANIZER => [
-                'label' => 'Organizer',
-                'email' => 'organizer@eventsphere.test',
-                'panel' => 'Organizer panel',
-                'detail' => 'Events, check-ins, and live seats',
-                'mark' => 'O',
-            ],
-            RoleConstant::ROLE_PARTICIPANT => [
-                'label' => 'Participant',
-                'email' => 'participant@eventsphere.test',
-                'panel' => 'Participant panel',
-                'detail' => 'Register, attend, and earn rewards',
-                'mark' => 'P',
-            ],
-        ];
+        return app(DemoLoginService::class)->accounts();
     }
 }; ?>
 
@@ -84,12 +64,13 @@ new #[Layout('layouts.guest')] class extends Component
     <p class="es-signin-kicker">Welcome back</p>
     <h2 class="es-signin-title">Welcome <em>Back</em></h2>
 
-    <p class="es-role-label">Open a role</p>
-    @error('demo')
-        <p class="mb-2 text-sm font-medium text-coral-600">{{ $message }}</p>
-    @enderror
-    <div class="es-role-grid">
-        @foreach ($this->demoAccounts() as $role => $account)
+    @if ($this->demoEnabled())
+        <p class="es-role-label">Open a role</p>
+        @error('demo')
+            <p class="mb-2 text-sm font-medium text-coral-600">{{ $message }}</p>
+        @enderror
+        <div class="es-role-grid">
+            @foreach ($this->demoAccounts() as $role => $account)
             <button
                 type="button"
                 wire:click="loginAsDemo('{{ $role }}')"
@@ -100,8 +81,9 @@ new #[Layout('layouts.guest')] class extends Component
                 <span wire:loading.remove wire:target="loginAsDemo('{{ $role }}')">{{ $account['label'] }}</span>
                 <span wire:loading wire:target="loginAsDemo('{{ $role }}')">…</span>
             </button>
-        @endforeach
-    </div>
+            @endforeach
+        </div>
+    @endif
 
     <x-auth-session-status class="mt-4" :status="session('status')" />
 

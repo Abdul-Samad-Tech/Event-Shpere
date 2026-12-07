@@ -223,6 +223,8 @@
     </div>
 </section>
 
+@include('welcome.demo')
+
 <section class="es-home-cta" aria-labelledby="home-cta-title">
     <div class="es-cta-card">
         <h2 id="home-cta-title" class="es-cta-title">{{ __(

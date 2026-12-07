@@ -98,7 +98,7 @@
             </div>
         </x-ui.bento-card>
 
-        <x-ui.bento-card span="wide" class="p-5">
+        <x-ui.bento-card span="wide" class="p-5" data-tour="quests">
             <h2 class="es-section-title">{{ __(\App\Constants\DashboardConstant::LABEL_QUESTS) }}</h2>
             <div class="mt-4 space-y-4">
                 @forelse ($questBoard as $group)
@@ -122,7 +122,7 @@
             </div>
         </x-ui.bento-card>
 
-        <x-ui.bento-card span="wide" class="p-5">
+        <x-ui.bento-card span="wide" class="p-5" data-tour="certs">
             <h2 class="es-section-title">{{ __(\App\Constants\DashboardConstant::LABEL_CERTIFICATES) }}</h2>
             <div class="mt-4 space-y-3">
                 @forelse ($certificates as $certificate)

@@ -44,6 +44,8 @@ final class RouteConstant
 
     public const EVENTS_BOOKMARK = 'events.bookmark';
 
+    public const DEMO_LOGIN = 'demo.login';
+
     public const SCHEDULE = 'schedule';
 
     public const SCHEDULE_ICS = 'schedule.ics';

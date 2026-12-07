@@ -1,12 +1,12 @@
 <div class="es-page" wire:poll.{{ \App\Constants\PulseConstant::POLL_SECONDS }}s>
-    <div class="flex flex-wrap items-end justify-between gap-4">
+    <div class="flex flex-wrap items-end justify-between gap-4" data-tour="header">
         <x-ui.page-header
             class="mb-0"
             kicker="Operations"
             title="{{ \App\Constants\DashboardConstant::LABEL_ORGANIZER }}"
             lede="{{ \App\Constants\DashboardConstant::LABEL_ORGANIZER_LEDE }}"
         />
-        <a href="{{ route(\App\Constants\RouteConstant::EVENTS_CREATE) }}" class="es-btn es-btn-primary" wire:navigate>
+        <a href="{{ route(\App\Constants\RouteConstant::EVENTS_CREATE) }}" class="es-btn es-btn-primary" wire:navigate data-tour="create">
             {{ $createLabel }}
         </a>
     </div>
@@ -67,7 +67,7 @@
         @endif
 
         @if ($focus instanceof \App\Models\Event && $ops instanceof \App\Types\DoorOpsSnapshot)
-            <x-ui.bento-card span="tall" class="p-5">
+            <x-ui.bento-card span="tall" class="p-5" data-tour="ops">
                 <div class="flex flex-wrap items-end justify-between gap-3">
                     <h2 class="es-section-title">{{ \App\Constants\DoorOpsConstant::LABEL_OPS }}</h2>
                     <label class="min-w-0 flex-1 sm:max-w-xs">
@@ -103,7 +103,7 @@
                 </div>
             </x-ui.bento-card>
 
-            <x-ui.bento-card span="wide" class="p-5">
+            <x-ui.bento-card span="wide" class="p-5" data-tour="insights">
                 <h2 class="es-section-title">{{ \App\Constants\CapacityAdvisorConstant::LABEL_INSIGHTS }}</h2>
                 <div class="mt-4 space-y-3">
                     @forelse (($kpis?->suggestions ?? []) as $suggestion)
@@ -166,7 +166,7 @@
         @endif
     </div>
 
-    <section class="es-section">
+    <section class="es-section" data-tour="events">
         <h2 class="es-section-title">{{ \App\Constants\DashboardConstant::LABEL_MY_EVENTS }}</h2>
         @if ($sentimentError !== '')
             <p class="mt-2 text-sm font-medium text-coral-600" role="status">{{ $sentimentError }}</p>

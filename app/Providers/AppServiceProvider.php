@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Contracts\AiProvider;
 use App\Http\Responses\FilamentLogoutResponse;
+use App\Listeners\FlashProductTour;
 use App\Models\Event;
 use App\Models\EventSession;
 use App\Observers\EventObserver;
@@ -11,6 +12,8 @@ use App\Observers\EventSessionObserver;
 use App\Services\Ai\HttpAiProvider;
 use App\Services\Ai\LocalAiProvider;
 use Filament\Auth\Http\Responses\Contracts\LogoutResponse as LogoutResponseContract;
+use Illuminate\Auth\Events\Login;
+use Illuminate\Support\Facades\Event as EventFacade;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -41,6 +44,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->app->bind(LogoutResponseContract::class, FilamentLogoutResponse::class);
+        EventFacade::listen(Login::class, FlashProductTour::class);
         EventSession::observe(EventSessionObserver::class);
         Event::observe(EventObserver::class);
     }

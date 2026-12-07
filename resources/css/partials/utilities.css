@@ -348,3 +348,29 @@ html.dark[dir='rtl'] .es-bold-section.es-bold-flat {
     box-shadow: none;
 }
 
+
+.es-demo-ribbon {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 1.75rem;
+    padding: 0.15rem 1rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    background: linear-gradient(90deg, var(--es-teal, #0b3d4a), var(--es-coral, #e85d4c));
+}
+
+.es-demo-ribbon--filament {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    top: auto;
+    z-index: 60;
+    pointer-events: none;
+}

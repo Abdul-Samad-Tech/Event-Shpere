@@ -24,7 +24,7 @@
         : route(\App\Constants\RouteConstant::LOGIN);
 @endphp
 
-<nav class="es-tab-bar lg:hidden" aria-label="{{ __(\App\Constants\GestureConstant::LABEL_PRIMARY) }}" @if ($tabIndex !== null) style="--es-tab-index: {{ $tabIndex }}" @endif>
+<nav class="es-tab-bar lg:hidden" data-tour="tabs" aria-label="{{ __(\App\Constants\GestureConstant::LABEL_PRIMARY) }}" @if ($tabIndex !== null) style="--es-tab-index: {{ $tabIndex }}" @endif>
     <span class="es-tab-pill" @if ($tabIndex === null) hidden @endif aria-hidden="true"></span>
     <a href="{{ route(\App\Constants\RouteConstant::HOME) }}" class="es-tab {{ $home ? 'is-active' : '' }}" @if ($home) aria-current="page" @endif wire:navigate>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 10.5L12 4l8 6.5V20a1 1 0 01-1 1h-5v-6H10v6H5a1 1 0 01-1-1v-9.5z"/></svg>

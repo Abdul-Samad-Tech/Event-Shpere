@@ -47,8 +47,11 @@
             'min-h-screen flex flex-col',
             'es-tab-pad' => ! request()->routeIs(\App\Constants\RouteConstant::EVENTS_SHOW),
         ])>
+            @if (config('app.demo_mode'))
+                <div class="es-demo-ribbon" role="note">{{ __('Demo mode — you are looking at sample data.') }}</div>
+            @endif
             <nav
-                class="es-glass-chrome es-site-nav sticky top-0 z-40"
+                class="es-glass-chrome es-site-nav sticky {{ config('app.demo_mode') ? 'top-7' : 'top-0' }} z-40"
                 x-data="{ scrolled: false, mobileOpen: false }"
                 @scroll.window="scrolled = window.scrollY > 8"
                 :class="scrolled && 'is-scrolled'"
@@ -293,6 +296,24 @@
         </div>
 
         <livewire:command-palette />
+
+        @php
+            $tourRole = session('product_tour');
+            $tourRoute = request()->routeIs(
+                \App\Constants\RouteConstant::DASHBOARD,
+                \App\Constants\RouteConstant::DASHBOARD_ORGANIZER,
+                \App\Constants\RouteConstant::DASHBOARD_PARTICIPANT,
+            );
+            $showTour = $tourRoute
+                && is_string($tourRole)
+                && in_array($tourRole, \App\Constants\RoleConstant::ALL, true);
+            if ($showTour) {
+                session()->forget('product_tour');
+            }
+        @endphp
+        @if ($showTour)
+            <x-ui.product-tour :role="$tourRole" :steps="\App\Constants\ProductTourConstant::steps($tourRole)" />
+        @endif
 
         @auth
             <div
