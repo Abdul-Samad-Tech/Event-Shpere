@@ -118,13 +118,39 @@ final class HomeConstant
 
     public const LABEL_HERO_EXPLORE = 'Explore events';
 
-    public const LABEL_WATCH_DEMO = 'Watch Demo';
-
     public const LABEL_POINT_EVENTS = 'Upcoming Events';
 
     public const LABEL_POINT_COMMUNITY = 'Connect with Community';
 
     public const LABEL_POINT_MORE = 'Experience More';
+
+    public const LABEL_STRIP_NOW = 'events happening now';
+
+    public const LABEL_STRIP_SEATS = 'seats claimed';
+
+    public const LABEL_DEMO_TAG = 'Sample';
+
+    public const LABEL_DEMO_TITLE_ONE = 'Robotics Workshop';
+
+    public const LABEL_DEMO_TITLE_TWO = 'Open Mic Night';
+
+    public const LABEL_DEMO_TITLE_THREE = 'Design Sprint';
+
+    public const LABEL_DEMO_DATE = 'Sat, Feb 14 · 6:00 PM';
+
+    public const LABEL_DEMO_VENUE = 'Main Auditorium';
+
+    /**
+     * @return list<string>
+     */
+    public static function demoCardTitles(): array
+    {
+        return [
+            self::LABEL_DEMO_TITLE_ONE,
+            self::LABEL_DEMO_TITLE_TWO,
+            self::LABEL_DEMO_TITLE_THREE,
+        ];
+    }
 
     /**
      * @return list<array{index: string, title: string, body: string}>

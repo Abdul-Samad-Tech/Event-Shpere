@@ -14,7 +14,14 @@
                 }
             } catch (error) {}
         </script>
-        <link rel="preload" as="image" href="{{ asset('images/brand/hero-night.jpg') }}" fetchpriority="high">
+        <link
+            rel="preload"
+            as="image"
+            href="{{ asset('images/brand/hero-night-720.webp') }}"
+            imagesrcset="{{ asset('images/brand/hero-night-360.webp') }} 360w, {{ asset('images/brand/hero-night-720.webp') }} 720w"
+            imagesizes="100vw"
+            fetchpriority="high"
+        >
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,560;9..144,650&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -53,15 +60,17 @@
                 @auth
                     <a
                         href="{{ route(\App\Constants\RouteConstant::DASHBOARD) }}"
-                        class="es-nav-icon hidden items-center justify-center rounded-es border focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400 sm:inline-flex"
-                        aria-label="{{ __(\App\Constants\UiConstant::LABEL_DASHBOARD) }}"
+                        class="es-btn es-btn-primary es-nav-cta hidden sm:inline-flex"
                     >
-                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 8.25V6zM13.5 6A2.25 2.25 0 0115.75 3.75H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 018.25 20.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
-                        </svg>
+                        {{ __(\App\Constants\UiConstant::LABEL_DASHBOARD) }}
                     </a>
                 @else
-                    <x-ui.guest-auth-menu />
+                    <a
+                        href="{{ route(\App\Constants\RouteConstant::LOGIN) }}"
+                        class="es-btn es-btn-primary es-nav-cta hidden sm:inline-flex"
+                    >
+                        {{ __(\App\Constants\HomeConstant::LABEL_SIGN_IN) }}
+                    </a>
                 @endauth
                 <button
                     type="button"
@@ -89,6 +98,11 @@
                             <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 8.25V6zM13.5 6A2.25 2.25 0 0115.75 3.75H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 018.25 20.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" /></svg>
                             {{ __(\App\Constants\UiConstant::LABEL_DASHBOARD) }}
                         </a>
+                    @else
+                        <a href="{{ route(\App\Constants\RouteConstant::LOGIN) }}" class="es-menu-item inline-flex items-center gap-2.5 rounded-es px-3 py-2.5 text-sm font-medium">
+                            <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" /></svg>
+                            {{ __(\App\Constants\HomeConstant::LABEL_SIGN_IN) }}
+                        </a>
                     @endauth
                 </div>
             </div>
@@ -101,6 +115,8 @@
                         <div class="es-home-scene" aria-hidden="true">
                             <img
                                 src="{{ asset('images/brand/hero-night.jpg') }}"
+                                srcset="{{ asset('images/brand/hero-night-360.webp') }} 360w, {{ asset('images/brand/hero-night-720.webp') }} 720w"
+                                sizes="100vw"
                                 alt=""
                                 width="720"
                                 height="405"
@@ -108,48 +124,138 @@
                                 decoding="sync"
                             >
                         </div>
+                        <div class="es-home-aurora" aria-hidden="true">
+                            <span class="es-aurora es-aurora-teal"></span>
+                            <span class="es-aurora es-aurora-coral"></span>
+                        </div>
                         <canvas id="es-hero-scene" class="es-home-webgl" aria-hidden="true"></canvas>
-                        <x-ui.meteors :count="8" />
+                        <x-ui.meteors :count="3" />
                         <div class="es-home-layout">
                             <div class="es-home-copy">
-                                <p class="es-home-kicker es-home-rise">{{ __(\App\Constants\HomeConstant::LABEL_HERO_KICKER) }}</p>
+                                <p class="es-home-kicker es-home-rise">{{ __(
+                                    \App\Constants\HomeConstant::LABEL_HERO_KICKER
+                                ) }}</p>
                                 <h1 class="es-home-title es-home-rise">
-                                    <span>{{ __(\App\Constants\HomeConstant::LABEL_HERO_LINE) }}</span>
-                                    <span class="es-home-title-accent"><x-ui.shiny-text>{{ __(\App\Constants\HomeConstant::LABEL_HERO_ACCENT) }}</x-ui.shiny-text></span>
+                                    <span>{{ __(
+                                        \App\Constants\HomeConstant::LABEL_HERO_LINE
+                                    ) }}</span>
+                                    <span class="es-home-title-accent"><x-ui.shiny-text>{{ __(
+                                        \App\Constants\HomeConstant::LABEL_HERO_ACCENT
+                                    ) }}</x-ui.shiny-text></span>
                                 </h1>
                                 <p class="es-home-lede es-home-rise">
-                                    {{ __(\App\Constants\HomeConstant::LABEL_HERO_LEDE) }}
+                                    {{ __(
+                                        \App\Constants\HomeConstant::LABEL_HERO_LEDE
+                                    ) }}
                                 </p>
                                 <div class="es-home-actions es-home-rise">
                                     <a href="{{ route(\App\Constants\RouteConstant::EVENTS_INDEX) }}" class="es-btn es-btn-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400">
-                                        {{ __(\App\Constants\HomeConstant::LABEL_HERO_EXPLORE) }} <span aria-hidden="true">→</span>
+                                        {{ __(
+                                            \App\Constants\HomeConstant::LABEL_HERO_EXPLORE
+                                        ) }} <span aria-hidden="true">→</span>
                                     </a>
-                                    <a href="#home-calendar-title" class="es-btn es-btn-outline focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400">
-                                        <span class="es-home-play" aria-hidden="true">
-                                            <svg viewBox="0 0 24 24"><path d="M9.5 8.2v7.6L16.5 12 9.5 8.2Z" fill="currentColor"/></svg>
-                                        </span>
-                                        {{ __(\App\Constants\HomeConstant::LABEL_WATCH_DEMO) }}
+                                    <a href="{{ route(\App\Constants\RouteConstant::EVENTS_CREATE) }}" class="es-btn es-btn-outline focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400">
+                                        {{ __(
+                                            \App\Constants\HomeConstant::LABEL_CREATE_EVENT
+                                        ) }}
                                     </a>
                                 </div>
                                 <ul class="es-home-points es-home-rise">
                                     <li>
                                         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 3.5v3M16 3.5v3M4 9h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-                                        {{ __(\App\Constants\HomeConstant::LABEL_POINT_EVENTS) }}
+                                        {{ __(
+                                            \App\Constants\HomeConstant::LABEL_POINT_EVENTS
+                                        ) }}
                                     </li>
                                     <li>
                                         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.2 18c.7-2.3 2.4-3.5 4.8-3.5s4.1 1.2 4.8 3.5M14.2 14.8c1.4-.3 2.8.4 3.6 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-                                        {{ __(\App\Constants\HomeConstant::LABEL_POINT_COMMUNITY) }}
+                                        {{ __(
+                                            \App\Constants\HomeConstant::LABEL_POINT_COMMUNITY
+                                        ) }}
                                     </li>
                                     <li>
                                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v3a4 4 0 0 1-8 0V4Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 6H6.2A2.8 2.8 0 0 0 9 10.2M16 6h1.8A2.8 2.8 0 0 1 15 10.2M12 14.2V17M9.2 20h5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-                                        {{ __(\App\Constants\HomeConstant::LABEL_POINT_MORE) }}
+                                        {{ __(
+                                            \App\Constants\HomeConstant::LABEL_POINT_MORE
+                                        ) }}
                                     </li>
                                 </ul>
+                            </div>
+                            <div class="es-home-rail">
+                                <div class="es-hero-stack">
+                                    @foreach (range(0, 2) as $slot)
+                                        @php($heroEvent = $upcomingEvents->get($slot))
+                                        @php($heroCover = $heroEvent?->coverImageUrl())
+                                        <div class="es-hero-slot es-hero-slot-{{ $slot + 1 }}">
+                                            @if ($heroEvent)
+                                                <a
+                                                    href="{{ route(\App\Constants\RouteConstant::EVENTS_SHOW, $heroEvent) }}"
+                                                    class="es-hero-card"
+                                                    x-tilt
+                                                >
+                                                    <span class="es-hero-card-media">
+                                                        @if (filled($heroCover))
+                                                            <img src="{{ $heroCover }}" alt="" loading="lazy" decoding="async">
+                                                        @else
+                                                            <span class="es-hero-card-fallback" aria-hidden="true"></span>
+                                                        @endif
+                                                    </span>
+                                                    <span class="es-hero-card-body">
+                                                        <span class="es-hero-card-tag">
+                                                            {{ $heroEvent->category?->name ?? \App\Support\DisplayTime::format($heroEvent->start_at, 'M j') }}
+                                                        </span>
+                                                        <span class="es-hero-card-title">{{ $heroEvent->title }}</span>
+                                                        <span class="es-hero-card-meta">
+                                                            {{ \App\Support\DisplayTime::format($heroEvent->start_at, 'M j, g:i A') }}
+                                                            @if (filled($heroEvent->venue))
+                                                                · {{ $heroEvent->venue }}
+                                                            @endif
+                                                        </span>
+                                                    </span>
+                                                </a>
+                                            @else
+                                                <div class="es-hero-card es-hero-card-demo" x-tilt>
+                                                    <span class="es-hero-card-media">
+                                                        <span class="es-hero-card-fallback es-hero-card-fallback-demo-{{ $slot + 1 }}" aria-hidden="true"></span>
+                                                    </span>
+                                                    <span class="es-hero-card-body">
+                                                        <span class="es-hero-card-tag">{{ __(
+                                                            \App\Constants\HomeConstant::LABEL_DEMO_TAG
+                                                        ) }}</span>
+                                                        <span class="es-hero-card-title">{{ __(
+                                                            \App\Constants\HomeConstant::demoCardTitles()[$slot]
+                                                        ) }}</span>
+                                                        <span class="es-hero-card-meta">
+                                                            {{ __(
+                                                                \App\Constants\HomeConstant::LABEL_DEMO_DATE
+                                                            ) }} · {{ __(
+                                                                \App\Constants\HomeConstant::LABEL_DEMO_VENUE
+                                                            ) }}
+                                                        </span>
+                                                    </span>
+                                                </div>
+                                            @endif
+                                        </div>
+                                    @endforeach
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
+
+            <div class="es-hero-live">
+                <span class="es-hero-live-dot" aria-hidden="true"></span>
+                <p class="es-hero-live-text">
+                    {{ $liveEvents->count() }} {{ __(
+                        \App\Constants\HomeConstant::LABEL_STRIP_NOW
+                    ) }}
+                    <span aria-hidden="true">·</span>
+                    {{ $stats['registrations'] }} {{ __(
+                        \App\Constants\HomeConstant::LABEL_STRIP_SEATS
+                    ) }}
+                </p>
+            </div>
 
             @include('welcome.landing')
 

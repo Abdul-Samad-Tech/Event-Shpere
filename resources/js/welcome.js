@@ -7,12 +7,13 @@ bootLiquidGlass();
 bootShellChrome();
 
 const bootAlpine = async () => {
-    const [{ default: Alpine }, { createNumberTicker }, { registerReveal }, { registerStagger }, { registerTactile }, { createEventRail, createVoiceRail }] = await Promise.all([
+    const [{ default: Alpine }, { createNumberTicker }, { registerReveal }, { registerStagger }, { registerTactile }, { registerTilt }, { createEventRail, createVoiceRail }] = await Promise.all([
         import('alpinejs'),
         import('./live/number-ticker'),
         import('./motion/reveal'),
         import('./motion/stagger'),
         import('./tactile'),
+        import('./motion/tilt'),
         import('./welcome/event-rail'),
     ]);
 
@@ -24,6 +25,7 @@ const bootAlpine = async () => {
         registerReveal(Alpine);
         registerStagger(Alpine);
         registerTactile(Alpine);
+        registerTilt(Alpine);
     });
 
     window.Alpine = Alpine;
