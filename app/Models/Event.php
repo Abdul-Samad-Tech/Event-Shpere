@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\EventStatus;
+use App\Services\ResponsiveImageService;
 use Carbon\CarbonInterface;
 use Database\Factories\EventFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -192,6 +193,11 @@ class Event extends Model implements HasMedia
         }
 
         return null;
+    }
+
+    public function coverImageSrcset(): ?string
+    {
+        return app(ResponsiveImageService::class)->coverSrcset($this);
     }
 
     public function registerMediaCollections(): void

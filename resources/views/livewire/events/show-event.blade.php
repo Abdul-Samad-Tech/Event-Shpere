@@ -7,6 +7,8 @@
         <div class="es-show-hero-media" :style="offsetStyle()">
             <x-ui.event-cover
                 :url="$event->coverImageUrl()"
+                :srcset="$event->coverImageSrcset()"
+                sizes="100vw"
                 :alt="$event->title"
                 :eager="true"
                 ratio="h-full min-h-full"
@@ -230,7 +232,7 @@
                 @endif
 
                 <section class="es-section">
-                    <livewire:events.venue-floor-plan lazy="{{ \App\Constants\SkeletonConstant::LAZY_ON_LOAD }}" :event="$event" :key="'venue-'.$event->id" />
+                    <livewire:events.venue-floor-plan lazy :event="$event" :key="'venue-'.$event->id" />
                 </section>
             </div>
 
@@ -242,7 +244,7 @@
                 x-cloak
             >
                 <section class="es-section">
-                    <livewire:events.event-gallery lazy="{{ \App\Constants\SkeletonConstant::LAZY_ON_LOAD }}" :event="$event" :key="'gallery-'.$event->id" />
+                    <livewire:events.event-gallery lazy :event="$event" :key="'gallery-'.$event->id" />
                 </section>
             </div>
 
@@ -254,8 +256,8 @@
                 x-cloak
             >
                 <section class="es-section space-y-6">
-                    <livewire:events.event-recap-card lazy="{{ \App\Constants\SkeletonConstant::LAZY_ON_LOAD }}" :event="$event" :key="'recap-'.$event->id" />
-                    <livewire:feedback.feedback-form lazy="{{ \App\Constants\SkeletonConstant::LAZY_ON_LOAD }}" :event="$event" :key="'feedback-'.$event->id" />
+                    <livewire:events.event-recap-card lazy :event="$event" :key="'recap-'.$event->id" />
+                    <livewire:feedback.feedback-form lazy :event="$event" :key="'feedback-'.$event->id" />
                 </section>
             </div>
         </div>

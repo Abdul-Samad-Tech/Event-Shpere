@@ -41,6 +41,7 @@
             <div @class(['relative', 'sm:w-64 sm:shrink-0' => $listed])>
                 <x-ui.event-cover
                     :url="$event->coverImageUrl()"
+                    :srcset="$event->coverImageSrcset()"
                     :alt="$event->title"
                     :ratio="$hero ? 'aspect-[16/9]' : 'aspect-[5/2]'"
                     class="transition duration-500 group-hover:brightness-110 motion-reduce:transition-none"

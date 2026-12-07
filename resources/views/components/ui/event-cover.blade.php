@@ -3,6 +3,8 @@
     'alt' => '',
     'ratio' => 'aspect-[16/9]',
     'eager' => false,
+    'srcset' => null,
+    'sizes' => '(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw',
 ])
 
 <div {{ $attributes->class(['es-event-cover relative overflow-hidden bg-gradient-to-br from-teal-900 via-teal-800 to-navy-900', $ratio]) }}>
@@ -16,7 +18,8 @@
             loading="{{ $eager ? 'eager' : 'lazy' }}"
             decoding="async"
             fetchpriority="{{ $eager ? 'high' : 'low' }}"
-            sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw"
+            sizes="{{ $sizes }}"
+            @if (filled($srcset)) srcset="{{ $srcset }}" @endif
         >
     @endif
 </div>

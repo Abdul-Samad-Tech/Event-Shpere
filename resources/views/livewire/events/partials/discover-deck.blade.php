@@ -37,7 +37,12 @@
         >
             <p class="es-discover-hint" x-text="hint()" aria-live="polite"></p>
             <article x-ref="card" class="es-discover-card" :style="cardStyle()">
-                <x-ui.event-cover :url="$event->coverImageUrl()" :alt="$event->title" />
+                <x-ui.event-cover
+                    :url="$event->coverImageUrl()"
+                    :srcset="$event->coverImageSrcset()"
+                    sizes="(min-width: 640px) 50vw, 100vw"
+                    :alt="$event->title"
+                />
                 <div class="p-5">
                     <p class="es-chip es-chip-coral">{{ $event->category?->name }}</p>
                     <h2 class="mt-3 font-display text-2xl font-semibold text-navy-900 dark:text-teal-50">{{ $event->title }}</h2>

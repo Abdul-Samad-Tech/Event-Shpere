@@ -91,7 +91,7 @@
             <h2 class="es-section-title">{{ \App\Constants\EventMediaConstant::LABEL_COVER_TITLE }}</h2>
             <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">{{ \App\Constants\EventMediaConstant::HINT_COVER_REPLACE }}</p>
             @if (filled($event->coverImageUrl()) && ! $coverImage)
-                <x-ui.event-cover :url="$event->coverImageUrl()" alt="Current cover" class="mt-4 rounded-2xl" />
+                <x-ui.event-cover :url="$event->coverImageUrl()" :srcset="$event->coverImageSrcset()" sizes="(min-width: 640px) 25vw, 50vw" alt="Current cover" class="mt-4 rounded-2xl" />
             @endif
             <input type="file" wire:model="coverImage" accept="image/*" class="es-file mt-4" aria-label="{{ \App\Constants\EventMediaConstant::LABEL_COVER_TITLE }}">
             <div wire:loading wire:target="coverImage" class="mt-2 text-sm text-slate-600 dark:text-slate-300">{{ \App\Constants\EventMediaConstant::LABEL_UPLOADING_COVER }}</div>

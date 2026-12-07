@@ -14,7 +14,14 @@
                 }
             } catch (error) {}
         </script>
-        <link rel="preload" as="image" href="{{ asset('images/brand/hero-night.jpg') }}" fetchpriority="high">
+        <link
+            rel="preload"
+            as="image"
+            href="{{ asset('images/brand/hero-night-720.webp') }}"
+            imagesrcset="{{ asset('images/brand/hero-night-360.webp') }} 360w, {{ asset('images/brand/hero-night-720.webp') }} 720w"
+            imagesizes="100vw"
+            fetchpriority="high"
+        >
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,560;9..144,650&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -101,6 +108,8 @@
                         <div class="es-home-scene" aria-hidden="true">
                             <img
                                 src="{{ asset('images/brand/hero-night.jpg') }}"
+                                srcset="{{ asset('images/brand/hero-night-360.webp') }} 360w, {{ asset('images/brand/hero-night-720.webp') }} 720w"
+                                sizes="100vw"
                                 alt=""
                                 width="720"
                                 height="405"

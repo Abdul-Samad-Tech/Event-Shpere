@@ -177,6 +177,8 @@
                     <div class="flex items-start gap-4">
                         <x-ui.event-cover
                             :url="$event->coverImageUrl()"
+                            :srcset="$event->coverImageSrcset()"
+                            sizes="(min-width: 640px) 8rem, 50vw"
                             :alt="$event->title"
                             class="hidden w-32 shrink-0 rounded-xl sm:block"
                         />
