@@ -12,8 +12,7 @@ final class VenueZone
         public readonly int $width,
         public readonly int $height,
         public readonly int $heat,
-    ) {
-    }
+    ) {}
 
     /**
      * @return array{id: string, label: string, x: int, y: int, width: int, height: int, heat: int}

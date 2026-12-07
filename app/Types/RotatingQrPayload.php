@@ -9,6 +9,5 @@ final class RotatingQrPayload
         public readonly int $window,
         public readonly string $token,
         public readonly string $raw,
-    ) {
-    }
+    ) {}
 }

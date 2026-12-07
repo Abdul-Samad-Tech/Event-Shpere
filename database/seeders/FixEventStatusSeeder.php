@@ -12,7 +12,7 @@ class FixEventStatusSeeder extends Seeder
     {
         // Update all events to Approved status so they show up in the browse page
         Event::query()->update(['status' => EventStatus::Approved]);
-        
+
         $this->command->info('All events updated to Approved status!');
     }
 }

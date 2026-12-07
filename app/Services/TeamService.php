@@ -13,6 +13,7 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 use RuntimeException;
@@ -221,7 +222,7 @@ class TeamService
     private function uniqueToken(): string
     {
         for ($attempt = 0; $attempt < 5; $attempt++) {
-            $token = \Illuminate\Support\Str::random(TeamConstant::TOKEN_LENGTH);
+            $token = Str::random(TeamConstant::TOKEN_LENGTH);
 
             if (! EventTeam::query()->where('invite_token', $token)->exists()) {
                 return $token;

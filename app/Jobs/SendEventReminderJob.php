@@ -16,8 +16,7 @@ class SendEventReminderJob implements ShouldQueue
     public function __construct(
         public Event $event,
         public bool $onlyUnopenedPass = false,
-    ) {
-    }
+    ) {}
 
     public function handle(): void
     {

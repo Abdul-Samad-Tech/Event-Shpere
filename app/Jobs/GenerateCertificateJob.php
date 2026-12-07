@@ -13,8 +13,7 @@ class GenerateCertificateJob implements ShouldQueue
 
     public function __construct(
         public EventRegistration $registration,
-    ) {
-    }
+    ) {}
 
     public function handle(CertificateService $certificateService): void
     {

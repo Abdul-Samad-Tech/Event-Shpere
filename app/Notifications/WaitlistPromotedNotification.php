@@ -14,8 +14,7 @@ class WaitlistPromotedNotification extends Notification implements ShouldQueue
 
     public function __construct(
         public EventRegistration $registration,
-    ) {
-    }
+    ) {}
 
     /**
      * @return list<string>

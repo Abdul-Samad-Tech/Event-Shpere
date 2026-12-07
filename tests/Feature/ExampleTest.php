@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Constants\HomeConstant;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -17,7 +18,7 @@ class ExampleTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200)
-            ->assertSee(__(\App\Constants\HomeConstant::LABEL_ABOUT_TITLE), false)
-            ->assertSee('id="'.\App\Constants\HomeConstant::ANCHOR_ABOUT.'"', false);
+            ->assertSee(__(HomeConstant::LABEL_ABOUT_TITLE), false)
+            ->assertSee('id="'.HomeConstant::ANCHOR_ABOUT.'"', false);
     }
 }

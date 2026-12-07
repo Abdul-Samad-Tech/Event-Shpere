@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Constants\AppConstant;
 use App\Constants\SessionConstant;
+use App\Enums\RegistrationStatus;
 use App\Events\SessionScheduleUpdated;
 use App\Exceptions\SessionConflictException;
 use App\Exceptions\SessionFullException;
@@ -183,7 +184,7 @@ class SessionScheduleService
 
         $eventTitles = EventRegistration::query()
             ->where('user_id', $user->id)
-            ->where('status', \App\Enums\RegistrationStatus::Registered)
+            ->where('status', RegistrationStatus::Registered)
             ->where('event_id', '!=', $session->event_id)
             ->with('event')
             ->get()

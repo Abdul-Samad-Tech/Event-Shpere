@@ -3,10 +3,10 @@
 namespace App\Livewire\Events;
 
 use App\Constants\GalleryConstant;
+use App\Constants\PulseConstant;
 use App\Models\Event;
 use App\Services\EventScheduleService;
 use App\Services\GalleryModerationService;
-use App\Constants\PulseConstant;
 use Illuminate\Contracts\View\View;
 use InvalidArgumentException;
 use Livewire\Attributes\Lazy;

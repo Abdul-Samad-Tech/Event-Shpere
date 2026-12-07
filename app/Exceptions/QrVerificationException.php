@@ -4,6 +4,4 @@ namespace App\Exceptions;
 
 use RuntimeException;
 
-class QrVerificationException extends RuntimeException
-{
-}
+class QrVerificationException extends RuntimeException {}

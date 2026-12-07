@@ -14,8 +14,7 @@ class CertificateIssuedNotification extends Notification implements ShouldQueue
 
     public function __construct(
         public Certificate $certificate,
-    ) {
-    }
+    ) {}
 
     /**
      * @return list<string>

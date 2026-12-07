@@ -8,6 +8,7 @@ use App\Models\EventCategory;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class SampleEventsSeeder extends Seeder
 {
@@ -15,16 +16,18 @@ class SampleEventsSeeder extends Seeder
     {
         $organizer = User::where('email', 'organizer@eventsphere.test')->first();
         $admin = User::where('email', 'admin@eventsphere.test')->first();
-        
-        if (!$organizer || !$admin) {
+
+        if (! $organizer || ! $admin) {
             $this->command->error('Organizer or Admin user not found. Please run EssentialDataSeeder first.');
+
             return;
         }
 
         $categories = EventCategory::all();
-        
+
         if ($categories->isEmpty()) {
             $this->command->error('No event categories found. Please run EssentialDataSeeder first.');
+
             return;
         }
 
@@ -121,10 +124,10 @@ class SampleEventsSeeder extends Seeder
 
         foreach ($events as $eventData) {
             $category = $categories->firstWhere('name', $eventData['category']);
-            
+
             Event::updateOrCreate(
                 [
-                    'slug' => \Illuminate\Support\Str::slug($eventData['title']),
+                    'slug' => Str::slug($eventData['title']),
                 ],
                 [
                     'title' => $eventData['title'],

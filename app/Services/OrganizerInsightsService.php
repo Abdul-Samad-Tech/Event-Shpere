@@ -3,8 +3,8 @@
 namespace App\Services;
 
 use App\Constants\AiConstant;
-use App\Constants\DashboardConstant;
 use App\Constants\CapacityAdvisorConstant;
+use App\Constants\DashboardConstant;
 use App\Enums\RegistrationStatus;
 use App\Models\Attendance;
 use App\Models\Event;
@@ -138,5 +138,4 @@ class OrganizerInsightsService
 
         return AiConstant::TONE_MIXED;
     }
-
 }

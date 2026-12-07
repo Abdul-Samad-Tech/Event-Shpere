@@ -16,8 +16,7 @@ class ContactMessageReceivedNotification extends Notification implements ShouldQ
 
     public function __construct(
         public ContactMessage $message,
-    ) {
-    }
+    ) {}
 
     /**
      * @return list<string>

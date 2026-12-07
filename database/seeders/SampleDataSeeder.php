@@ -8,7 +8,6 @@ use App\Models\Event;
 use App\Models\EventQuest;
 use App\Models\EventRegistration;
 use App\Models\Feedback;
-use App\Models\QuestCompletion;
 use App\Models\User;
 use App\Models\UserBadge;
 use Carbon\Carbon;
@@ -23,6 +22,7 @@ class SampleDataSeeder extends Seeder
 
         if ($events->isEmpty()) {
             $this->command->error('No events found. Please run SampleEventsSeeder first.');
+
             return;
         }
 
@@ -60,10 +60,10 @@ class SampleDataSeeder extends Seeder
             EventQuest::firstOrCreate(
                 [
                     'event_id' => $event->id,
-                    'code' => 'QUEST-' . strtoupper(substr(md5($event->id), 0, 6)),
+                    'code' => 'QUEST-'.strtoupper(substr(md5($event->id), 0, 6)),
                 ],
                 [
-                    'title' => 'Explore ' . $event->title,
+                    'title' => 'Explore '.$event->title,
                     'hint' => 'Visit all the venue zones',
                     'points' => 50,
                 ]
@@ -112,7 +112,7 @@ class SampleDataSeeder extends Seeder
                     'points' => $userData['points'],
                 ]
             );
-            
+
             // Assign participant role
             $user->syncRoles(['participant']);
         }

@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Constants\DoorOpsConstant;
-use App\Enums\RegistrationStatus;
 use App\Models\Event;
 use App\Models\User;
 use App\Services\CheckInSyncService;

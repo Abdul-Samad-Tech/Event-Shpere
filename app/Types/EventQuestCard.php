@@ -11,6 +11,5 @@ final class EventQuestCard
         public readonly string $hint,
         public readonly int $points,
         public readonly bool $completed,
-    ) {
-    }
+    ) {}
 }

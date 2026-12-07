@@ -13,8 +13,7 @@ final class VenueLayout
         public readonly int $filledSeats,
         public readonly int $capacity,
         public readonly array $zones,
-    ) {
-    }
+    ) {}
 
     /**
      * @return array{rows: int, cols: int, filledSeats: int, capacity: int, zones: list<array{id: string, label: string, x: int, y: int, width: int, height: int, heat: int}>}

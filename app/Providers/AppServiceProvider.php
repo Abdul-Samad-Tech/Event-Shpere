@@ -3,11 +3,11 @@
 namespace App\Providers;
 
 use App\Contracts\AiProvider;
+use App\Http\Responses\FilamentLogoutResponse;
 use App\Models\Event;
 use App\Models\EventSession;
 use App\Observers\EventObserver;
 use App\Observers\EventSessionObserver;
-use App\Http\Responses\FilamentLogoutResponse;
 use App\Services\Ai\HttpAiProvider;
 use App\Services\Ai\LocalAiProvider;
 use Filament\Auth\Http\Responses\Contracts\LogoutResponse as LogoutResponseContract;

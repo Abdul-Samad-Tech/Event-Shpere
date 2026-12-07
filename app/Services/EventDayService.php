@@ -7,7 +7,6 @@ use App\Constants\PulseConstant;
 use App\Constants\RouteConstant;
 use App\Constants\VenueConstant;
 use App\Enums\RegistrationStatus;
-use App\Models\Event;
 use App\Models\EventAnnouncement;
 use App\Models\EventRegistration;
 use App\Models\EventSession;

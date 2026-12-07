@@ -10,6 +10,5 @@ final class AttendanceQrItem
         public readonly string $statusLabel,
         public readonly string $svg,
         public readonly bool $checkedIn,
-    ) {
-    }
+    ) {}
 }

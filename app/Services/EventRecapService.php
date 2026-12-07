@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Constants\PulseConstant;
 use App\Constants\RecapConstant;
 use App\Constants\RouteConstant;
 use App\Enums\RegistrationStatus;
@@ -9,7 +10,6 @@ use App\Models\Attendance;
 use App\Models\Event;
 use App\Models\User;
 use App\Models\UserBadge;
-use App\Constants\PulseConstant;
 use App\Types\EventRecapSnapshot;
 
 class EventRecapService

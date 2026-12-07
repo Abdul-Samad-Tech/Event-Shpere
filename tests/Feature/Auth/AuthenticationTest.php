@@ -2,9 +2,12 @@
 
 namespace Tests\Feature\Auth;
 
+use App\Constants\RouteConstant;
+use App\Livewire\Shared\LogoutButton;
 use App\Models\User;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
 use Livewire\Volt\Volt;
 use Tests\TestCase;
 
@@ -84,13 +87,13 @@ class AuthenticationTest extends TestCase
 
         $this->actingAs($user);
 
-        $component = Volt::test('layout.navigation');
+        $component = Livewire::test(LogoutButton::class);
 
         $component->call('logout');
 
         $component
             ->assertHasNoErrors()
-            ->assertRedirect('/');
+            ->assertRedirect(route(RouteConstant::LOGIN));
 
         $this->assertGuest();
     }

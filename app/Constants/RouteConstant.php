@@ -62,6 +62,8 @@ final class RouteConstant
 
     public const CERTIFICATES_PRINT = 'certificates.print';
 
+    public const CERTIFICATES_PREVIEW = 'certificates.preview';
+
     public const CONTACT = 'contact';
 
     public const LOGIN = 'login';

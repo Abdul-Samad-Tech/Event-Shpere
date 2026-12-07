@@ -10,6 +10,5 @@ final class CertificateVerification
         public readonly string $venue,
         public readonly string $issuedAtLabel,
         public readonly string $verificationCode,
-    ) {
-    }
+    ) {}
 }

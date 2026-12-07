@@ -2,10 +2,10 @@
 
 namespace App\Services;
 
+use App\Constants\DashboardConstant;
 use App\Constants\GamificationConstant;
 use App\Enums\BadgeType;
 use App\Enums\RegistrationStatus;
-use App\Constants\DashboardConstant;
 use App\Models\Attendance;
 use App\Models\Feedback;
 use App\Models\User;

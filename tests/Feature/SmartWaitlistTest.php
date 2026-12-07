@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Constants\GestureConstant;
 use App\Constants\WaitlistConstant;
 use App\Enums\RegistrationStatus;
 use App\Jobs\PromoteFromWaitlistJob;
@@ -99,7 +100,7 @@ class SmartWaitlistTest extends TestCase
 
         Livewire::actingAs($waiting)
             ->test(RegisterButton::class, ['event' => $event->fresh()])
-            ->assertSee(\App\Constants\GestureConstant::LABEL_SUCCESS_REGISTERED);
+            ->assertSee(GestureConstant::LABEL_SUCCESS_REGISTERED);
     }
 
     public function test_an_expired_claim_is_refused_and_the_countdown_is_visible(): void

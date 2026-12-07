@@ -21,8 +21,7 @@ class GoogleAuthController extends Controller
 {
     public function __construct(
         private readonly GoogleAuthService $googleAuthService,
-    ) {
-    }
+    ) {}
 
     public function redirect(): SymfonyRedirectResponse
     {

@@ -10,8 +10,7 @@ final class CheckInRosterItem
         public readonly string $secret,
         public readonly bool $checkedIn,
         public readonly ?int $teamId = null,
-    ) {
-    }
+    ) {}
 
     /**
      * @return array{attendanceId: int, displayName: string, secret: string, checkedIn: bool, teamId: ?int}

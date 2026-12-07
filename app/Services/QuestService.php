@@ -20,8 +20,7 @@ class QuestService
 {
     public function __construct(
         private readonly GamificationService $gamificationService,
-    ) {
-    }
+    ) {}
 
     public function seedForEvent(Event $event): void
     {

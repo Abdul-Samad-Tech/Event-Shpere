@@ -9,6 +9,5 @@ final class GoogleUserData
         public readonly string $email,
         public readonly string $name,
         public readonly ?string $avatarUrl,
-    ) {
-    }
+    ) {}
 }

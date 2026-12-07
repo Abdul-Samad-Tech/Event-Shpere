@@ -116,7 +116,7 @@ Route::middleware(['auth'])->group(function (): void {
     Route::get('/certificates/{certificate}/print', [CertificateController::class, 'printView'])
         ->name(RouteConstant::CERTIFICATES_PRINT);
     Route::get('/certificates/{certificate}/preview', [CertificateController::class, 'previewPdf'])
-        ->name('certificates.preview');
+        ->name(RouteConstant::CERTIFICATES_PREVIEW);
 });
 
 Route::get('/leaderboard', Leaderboard::class)

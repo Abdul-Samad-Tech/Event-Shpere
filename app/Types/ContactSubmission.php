@@ -13,6 +13,5 @@ final class ContactSubmission
         public readonly string $message,
         public readonly string $honeypot,
         public readonly ?int $userId,
-    ) {
-    }
+    ) {}
 }
