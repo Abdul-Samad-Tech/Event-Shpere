@@ -5,6 +5,7 @@ namespace App\Services\Ai;
 use App\Constants\AiConstant;
 use App\Contracts\AiProvider;
 use App\Types\AiPrompt;
+use Carbon\Carbon;
 
 class LocalAiProvider implements AiProvider
 {
@@ -14,6 +15,7 @@ class LocalAiProvider implements AiProvider
             AiConstant::PURPOSE_DESCRIPTION => $this->description($prompt->input),
             AiConstant::PURPOSE_SENTIMENT => $this->sentiment($prompt->input),
             AiConstant::PURPOSE_FAQ => $this->faq($prompt->input),
+            AiConstant::PURPOSE_SEARCH => $this->searchParse($prompt->input),
             default => AiConstant::MESSAGE_UNAVAILABLE,
         };
     }
@@ -69,6 +71,98 @@ class LocalAiProvider implements AiProvider
         }
 
         return 'I can answer from the public event details: time, place, capacity, and description.';
+    }
+
+    private function searchParse(string $input): string
+    {
+        $query = mb_strtolower($this->value($input, 'Query'));
+        $categories = array_values(array_filter(array_map(
+            'trim',
+            explode('|', $this->value($input, 'Categories')),
+        )));
+
+        $result = [
+            'keyword' => '',
+            'category' => null,
+            'date_from' => null,
+            'date_to' => null,
+            'free' => false,
+        ];
+
+        $rest = ' '.$query.' ';
+
+        if (preg_match('/\bfree\b/', $rest) === 1) {
+            $result['free'] = true;
+            $rest = (string) preg_replace('/\bfree\b/', ' ', $rest);
+        }
+
+        $today = Carbon::today('UTC');
+        $saturday = $today->dayOfWeek === Carbon::SATURDAY
+            ? $today->copy()
+            : $today->copy()->next(Carbon::SATURDAY);
+        $sunday = $saturday->copy()->addDay();
+        $monday = $today->copy()->startOfWeek(Carbon::MONDAY);
+        $weekEnd = $today->copy()->endOfWeek(Carbon::SUNDAY);
+        $nextMonday = $today->copy()->next(Carbon::MONDAY);
+
+        $phrases = [
+            'tomorrow' => [$today->copy()->addDay(), $today->copy()->addDay()],
+            'today' => [$today->copy(), $today->copy()],
+            'this weekend' => [$saturday, $sunday],
+            'weekend' => [$saturday, $sunday],
+            'next week' => [$nextMonday, $nextMonday->copy()->addDays(6)],
+            'this week' => [$monday, $weekEnd],
+        ];
+
+        foreach ($phrases as $phrase => [$from, $to]) {
+            if (str_contains($rest, ' '.$phrase.' ')) {
+                $result['date_from'] = $from->toDateString();
+                $result['date_to'] = $to->toDateString();
+                $rest = (string) preg_replace('/\b'.preg_quote($phrase, '/').'\b/', ' ', $rest);
+                break;
+            }
+        }
+
+        if (preg_match_all('/\b\d{4}-\d{2}-\d{2}\b/', $rest, $matches) > 0) {
+            $dates = array_values(array_unique($matches[0]));
+            $result['date_from'] = $dates[0];
+            $result['date_to'] = $dates[1] ?? $dates[0];
+            $rest = (string) preg_replace('/\b\d{4}-\d{2}-\d{2}\b/', ' ', $rest);
+        }
+
+        usort($categories, fn (string $a, string $b): int => strlen($b) <=> strlen($a));
+
+        foreach ($categories as $name) {
+            $needle = preg_quote(mb_strtolower($name), '/');
+
+            if (preg_match('/\b'.$needle.'\b/u', $rest) === 1) {
+                $result['category'] = $name;
+                $rest = (string) preg_replace('/\b'.$needle.'\b/u', ' ', $rest);
+                break;
+            }
+        }
+
+        $stopwords = [
+            'the', 'a', 'an', 'and', 'or', 'for', 'to', 'of', 'in', 'on', 'at', 'with',
+            'me', 'i', 'my', 'we', 'our', 'you', 'your', 'any', 'some', 'event', 'events',
+            'show', 'find', 'looking', 'want', 'near', 'that', 'is', 'are', 'please',
+            'there', 'have', 'has', 'do', 'does', 'can', 'could', 'would', 'should',
+            'what', 'which', 'who', 'whom', 'whose', 'when', 'where', 'why', 'how',
+            'all', 'both', 'each', 'more', 'most', 'other', 'such', 'no', 'nor', 'not',
+            'only', 'own', 'same', 'so', 'than', 'too', 'very', 'just', 'about',
+            'into', 'over', 'after', 'before', 'between', 'through', 'during', 'out',
+            'off', 'again', 'then', 'once', 'here', 'up', 'down', 'from', 'by', 'as',
+        ];
+
+        $words = preg_split('/[^\p{L}\p{N}]+/u', $rest) ?: [];
+        $words = array_values(array_filter(
+            $words,
+            fn (string $word): bool => $word !== '' && ! in_array($word, $stopwords, true),
+        ));
+
+        $result['keyword'] = implode(' ', $words);
+
+        return (string) json_encode($result, JSON_UNESCAPED_UNICODE);
     }
 
     private function value(string $input, string $label): string

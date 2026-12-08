@@ -16,6 +16,11 @@ use Illuminate\Support\Collection;
 
 class RecommendationService
 {
+    /** @var array<string, mixed>|null */
+    private ?array $signals = null;
+
+    private ?int $signalsUserId = null;
+
     /**
      * @return Collection<int, Recommendation>
      */
@@ -105,37 +110,15 @@ class RecommendationService
             return null;
         }
 
-        $history = EventRegistration::query()
-            ->where('user_id', $user->id)
-            ->where('event_id', '!=', $event->id)
-            ->whereIn('status', [
-                RegistrationStatus::Registered,
-                RegistrationStatus::Waitlisted,
-            ])
-            ->with('event:id,event_category_id,start_at,title')
-            ->get();
-
-        $historyScore = (int) $history
-            ->pluck('event.event_category_id')
-            ->filter()
-            ->countBy()
-            ->get($event->event_category_id, 0);
-
-        $interestIds = collect($user->interest_category_ids ?? [])
-            ->map(fn (mixed $id): int => (int) $id)
-            ->filter(fn (int $id): bool => $id > 0)
-            ->unique()
-            ->all();
-
+        $signals = $this->signals($user);
+        $historyScore = $this->historyScore($signals, $event);
         $fromInterest = $event->event_category_id !== null
-            && in_array((int) $event->event_category_id, $interestIds, true);
-        $historyBucket = $this->preferredBucket($history);
-        $preferredBucket = $historyBucket ?? $this->storedBucket($user);
+            && in_array((int) $event->event_category_id, $signals['interestIds'], true);
         $bucket = $this->bucket($event->start_at);
-        $timeMatch = $preferredBucket !== null && $bucket === $preferredBucket;
+        $timeMatch = $signals['preferredBucket'] !== null && $bucket === $signals['preferredBucket'];
         $event->loadMissing(['category', 'society']);
         $fromSociety = $event->society_id !== null
-            && $user->followedSocieties()->whereKey($event->society_id)->exists();
+            && in_array((int) $event->society_id, $signals['followedIds'], true);
 
         if ($historyScore === 0 && ! $fromInterest && ! $timeMatch && ! $fromSociety) {
             return null;
@@ -146,11 +129,99 @@ class RecommendationService
             $historyScore,
             $fromInterest,
             $timeMatch,
-            $historyBucket !== null,
+            $signals['historyBucket'] !== null,
             $bucket,
             0,
             $fromSociety,
         );
+    }
+
+    /**
+     * Deterministic 0-98 match score for authenticated users, or null when
+     * there is no personalization signal for this event.
+     */
+    public function matchPercent(User $user, Event $event): ?int
+    {
+        $signals = $this->signals($user);
+        $historyScore = $this->historyScore($signals, $event);
+        $fromInterest = $event->event_category_id !== null
+            && in_array((int) $event->event_category_id, $signals['interestIds'], true);
+        $bucket = $this->bucket($event->start_at);
+        $timeMatch = $signals['preferredBucket'] !== null && $bucket === $signals['preferredBucket'];
+        $fromSociety = $event->society_id !== null
+            && in_array((int) $event->society_id, $signals['followedIds'], true);
+
+        if ($historyScore === 0 && ! $fromInterest && ! $timeMatch && ! $fromSociety) {
+            return null;
+        }
+
+        $percent = 45
+            + min(30, $historyScore * 12)
+            + ($fromInterest ? 15 : 0)
+            + ($timeMatch ? 10 : 0)
+            + ($fromSociety ? 10 : 0);
+
+        return min(98, $percent);
+    }
+
+    /**
+     * Per-request personalization signals shared by fitReason() and
+     * matchPercent() so listing N events costs one history query.
+     *
+     * @return array{history: Collection<int, EventRegistration>, interestIds: list<int>, preferredBucket: ?string, historyBucket: ?string, followedIds: list<int>}
+     */
+    private function signals(User $user): array
+    {
+        if ($this->signals !== null && $this->signalsUserId === $user->id) {
+            return $this->signals;
+        }
+
+        $history = EventRegistration::query()
+            ->where('user_id', $user->id)
+            ->whereIn('status', [
+                RegistrationStatus::Registered,
+                RegistrationStatus::Waitlisted,
+            ])
+            ->with('event:id,event_category_id,start_at,title')
+            ->get();
+
+        $interestIds = collect($user->interest_category_ids ?? [])
+            ->map(fn (mixed $id): int => (int) $id)
+            ->filter(fn (int $id): bool => $id > 0)
+            ->unique()
+            ->all();
+
+        $historyBucket = $this->preferredBucket($history);
+
+        $this->signals = [
+            'history' => $history,
+            'interestIds' => $interestIds,
+            'preferredBucket' => $historyBucket ?? $this->storedBucket($user),
+            'historyBucket' => $historyBucket,
+            'followedIds' => $user->followedSocieties()
+                ->pluck('societies.id')
+                ->map(fn (mixed $id): int => (int) $id)
+                ->all(),
+        ];
+        $this->signalsUserId = $user->id;
+
+        return $this->signals;
+    }
+
+    /**
+     * @param  array<string, mixed>  $signals
+     */
+    private function historyScore(array $signals, Event $event): int
+    {
+        /** @var Collection<int, EventRegistration> $history */
+        $history = $signals['history'];
+
+        return (int) $history
+            ->where('event_id', '!=', $event->id)
+            ->pluck('event.event_category_id')
+            ->filter()
+            ->countBy()
+            ->get($event->event_category_id, 0);
     }
 
     public function bucket(?CarbonInterface $start): string

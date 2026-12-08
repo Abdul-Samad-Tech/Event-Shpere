@@ -100,6 +100,8 @@
                     :event="$event"
                     :bookmarked="in_array($event->id, $bookmarkedIds, true)"
                     :live="in_array($event->id, $liveIds, true)"
+                    :match="$matchByEventId[$event->id] ?? null"
+                    :fit="$fitByEventId[$event->id] ?? null"
                     class="es-landing-rail-item"
                 />
             @endforeach

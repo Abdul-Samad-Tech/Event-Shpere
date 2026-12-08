@@ -2,6 +2,8 @@
     'event',
     'bookmarked' => false,
     'live' => false,
+    'match' => null,
+    'fit' => null,
 ])
 
 @php
@@ -45,6 +47,14 @@
                     · {{ $event->venue }}
                 @endif
             </span>
+            @if ($match !== null)
+                <span class="es-rail-card-match" @if ($fit) title="{{ $fit }}" @endif>
+                    {{ __(
+                        \App\Constants\UiConstant::LABEL_MATCH,
+                        ['percent' => (int) $match]
+                    ) }}
+                </span>
+            @endif
         </span>
     </a>
     @auth

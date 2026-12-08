@@ -58,7 +58,13 @@
                 @endif
             </div>
             <div class="flex flex-1 flex-col p-4">
-                <p class="es-chip es-chip-coral self-start">{{ $event->category?->name }}</p>
+                <div class="flex flex-wrap items-center gap-2">
+                    <p class="es-chip es-chip-coral">{{ $event->category?->name }}</p>
+                    <x-ui.match-chip
+                        :percent="($matchByEventId ?? [])[$event->id] ?? null"
+                        :reason="($fitByEventId ?? [])[$event->id] ?? null"
+                    />
+                </div>
                 <h2 @class([
                     'es-browse-title mt-3 font-display font-semibold text-slate-900 group-hover:text-coral-600 dark:text-teal-50',
                     'text-2xl' => $hero,

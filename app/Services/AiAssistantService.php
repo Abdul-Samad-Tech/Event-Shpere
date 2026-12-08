@@ -6,11 +6,13 @@ use App\Constants\AiConstant;
 use App\Contracts\AiProvider;
 use App\Exceptions\AiRateLimitedException;
 use App\Models\Event;
+use App\Models\EventCategory;
 use App\Models\Feedback;
 use App\Services\Ai\LocalAiProvider;
 use App\Support\DisplayTime;
 use App\Types\AiPrompt;
 use App\Types\FeedbackSentiment;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\RateLimiter;
 use Throwable;
@@ -86,6 +88,90 @@ class AiAssistantService
             AiConstant::INSTRUCTION_FAQ,
             $input,
         ));
+    }
+
+    /**
+     * Parse a natural-language event search into whitelisted filter values.
+     * Returns null when the provider output cannot be trusted; callers should
+     * fall back to the plain keyword search. AiRateLimitedException propagates.
+     *
+     * @return array{keyword?: string, category?: int, date_from?: string, date_to?: string, free?: bool}|null
+     */
+    public function parseSearch(string $query): ?array
+    {
+        $clean = $this->plain($query, AiConstant::PROMPT_SEARCH_LIMIT);
+
+        if ($clean === '') {
+            return null;
+        }
+
+        $categories = EventCategory::query()->orderBy('name')->pluck('name')->implode('|');
+
+        $raw = $this->complete(new AiPrompt(
+            AiConstant::PURPOSE_SEARCH,
+            AiConstant::INSTRUCTION_SEARCH,
+            'Query: '.$clean."\nCategories: ".$categories,
+        ));
+
+        return $this->decodeSearch($raw);
+    }
+
+    /**
+     * @return array{keyword?: string, category?: int, date_from?: string, date_to?: string, free?: bool}|null
+     */
+    private function decodeSearch(string $raw): ?array
+    {
+        if ($raw === AiConstant::MESSAGE_UNAVAILABLE) {
+            return null;
+        }
+
+        $raw = trim($raw);
+
+        if (preg_match('/```(?:json)?\s*(.*?)```/s', $raw, $matches) === 1) {
+            $raw = trim($matches[1]);
+        }
+
+        $data = json_decode($raw, true);
+
+        if (! is_array($data)) {
+            return null;
+        }
+
+        $out = [];
+
+        if (array_key_exists('keyword', $data)) {
+            $out['keyword'] = is_string($data['keyword'])
+                ? $this->plain($data['keyword'], AiConstant::SEARCH_CATEGORY_LIMIT)
+                : '';
+        }
+
+        if (isset($data['category']) && is_string($data['category']) && trim($data['category']) !== '') {
+            $category = EventCategory::query()
+                ->whereRaw('LOWER(name) = ?', [mb_strtolower(trim($data['category']))])
+                ->first();
+
+            if ($category !== null) {
+                $out['category'] = (int) $category->id;
+            }
+        }
+
+        foreach (['date_from', 'date_to'] as $key) {
+            if (! isset($data[$key]) || ! is_string($data[$key])) {
+                continue;
+            }
+
+            try {
+                $out[$key] = Carbon::parse(trim($data[$key]))->toDateString();
+            } catch (Throwable) {
+                // Invalid dates are dropped, never applied.
+            }
+        }
+
+        if (isset($data['free']) && is_bool($data['free'])) {
+            $out['free'] = $data['free'];
+        }
+
+        return $out;
     }
 
     private function complete(AiPrompt $prompt): string

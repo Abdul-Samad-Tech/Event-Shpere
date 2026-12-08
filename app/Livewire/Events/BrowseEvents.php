@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Events;
 
+use App\Constants\AiConstant;
 use App\Constants\BrowseConstant;
 use App\Constants\RoleConstant;
 use App\Constants\RouteConstant;
@@ -10,8 +11,11 @@ use App\Enums\EventStatus;
 use App\Enums\RegistrationStatus;
 use App\Models\Event;
 use App\Models\EventCategory;
+use App\Models\User;
+use App\Services\AiAssistantService;
 use App\Services\EventBrowseService;
 use App\Services\EventLocationService;
+use App\Services\RecommendationService;
 use App\Services\RegistrationService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
@@ -20,6 +24,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Attributes\Lazy;
 use Livewire\Attributes\Url;
 use Livewire\Component;
+use Throwable;
 
 #[Layout('layouts.eventsphere')]
 #[Lazy]
@@ -94,6 +99,46 @@ class BrowseEvents extends Component
     public function updatedView(): void
     {
         session([BrowseConstant::SESSION_VIEW => $this->view]);
+    }
+
+    public function updatedSearch(AiAssistantService $assistant): void
+    {
+        $this->limit = UiConstant::EVENTS_PER_PAGE;
+        $this->notice = '';
+
+        $query = trim($this->search);
+
+        if (str_word_count($query) < AiConstant::SEARCH_MIN_WORDS) {
+            return;
+        }
+
+        try {
+            $parsed = $assistant->parseSearch($query);
+        } catch (Throwable) {
+            return;
+        }
+
+        if ($parsed === null) {
+            return;
+        }
+
+        if (array_key_exists('keyword', $parsed)) {
+            $this->search = (string) $parsed['keyword'];
+        }
+
+        if (isset($parsed['category'])) {
+            $this->category_id = (string) $parsed['category'];
+        }
+
+        if (isset($parsed['date_from'])) {
+            $this->date_from = $parsed['date_from'];
+        }
+
+        if (isset($parsed['date_to'])) {
+            $this->date_to = $parsed['date_to'];
+        }
+
+        $this->limit = UiConstant::EVENTS_PER_PAGE;
     }
 
     public function clearFilters(): void
@@ -344,6 +389,8 @@ class BrowseEvents extends Component
             ? $browse->suggestions($filters)
             : null;
 
+        [$matchByEventId, $fitByEventId] = $this->matchData($events, auth()->user());
+
         return view('livewire.events.browse-events', [
             'events' => $events,
             'categories' => $categories,
@@ -355,6 +402,8 @@ class BrowseEvents extends Component
             'hasMore' => $hasMore,
             'hasFilters' => $this->hasFilters(),
             'bookmarkedIds' => $bookmarkedIds,
+            'matchByEventId' => $matchByEventId,
+            'fitByEventId' => $fitByEventId,
             'spotlights' => $spotlights,
             'heroId' => $heroId,
             'suggestions' => $suggestions,
@@ -367,6 +416,38 @@ class BrowseEvents extends Component
             'emptyCtaHref' => $this->emptyCtaHref(),
             'emptyCtaLabel' => $this->emptyCtaLabel(),
         ]);
+    }
+
+    /**
+     * @param  Collection<int, Event>  $events
+     * @return array{array<int, int>, array<int, string>}
+     */
+    private function matchData(Collection $events, ?User $user): array
+    {
+        if ($user === null || $events->isEmpty()) {
+            return [[], []];
+        }
+
+        $recommendations = app(RecommendationService::class);
+        $match = [];
+        $fit = [];
+
+        foreach ($events as $event) {
+            $percent = $recommendations->matchPercent($user, $event);
+
+            if ($percent === null) {
+                continue;
+            }
+
+            $match[$event->id] = $percent;
+            $reason = $recommendations->fitReason($user, $event);
+
+            if (is_string($reason)) {
+                $fit[$event->id] = $reason;
+            }
+        }
+
+        return [$match, $fit];
     }
 
     /**

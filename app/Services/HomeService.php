@@ -29,7 +29,9 @@ final class HomeService
      *     initialTab: string,
      *     canHost: bool,
      *     signedIn: bool,
-     *     bookmarkedIds: list<int>
+     *     bookmarkedIds: list<int>,
+     *     matchByEventId: array<int, int>,
+     *     fitByEventId: array<int, string>
      * }
      */
     public function payload(?User $user): array
@@ -87,6 +89,8 @@ final class HomeService
                 ->pluck('events.id')
                 ->all();
 
+        [$matchByEventId, $fitByEventId] = $this->matchData($user, $shared);
+
         return [
             ...$shared,
             'canHost' => $user !== null && (
@@ -94,7 +98,50 @@ final class HomeService
             ),
             'signedIn' => $user !== null,
             'bookmarkedIds' => $bookmarkedIds,
+            'matchByEventId' => $matchByEventId,
+            'fitByEventId' => $fitByEventId,
         ];
+    }
+
+    /**
+     * @param  array<string, mixed>  $shared
+     * @return array{array<int, int>, array<int, string>}
+     */
+    private function matchData(?User $user, array $shared): array
+    {
+        if ($user === null) {
+            return [[], []];
+        }
+
+        $railEvents = $shared['liveEvents']
+            ->concat($shared['upcomingEvents'])
+            ->unique('id')
+            ->values();
+
+        if ($railEvents->isEmpty()) {
+            return [[], []];
+        }
+
+        $recommendations = app(RecommendationService::class);
+        $match = [];
+        $fit = [];
+
+        foreach ($railEvents as $event) {
+            $percent = $recommendations->matchPercent($user, $event);
+
+            if ($percent === null) {
+                continue;
+            }
+
+            $match[$event->id] = $percent;
+            $reason = $recommendations->fitReason($user, $event);
+
+            if (is_string($reason)) {
+                $fit[$event->id] = $reason;
+            }
+        }
+
+        return [$match, $fit];
     }
 
     /**
