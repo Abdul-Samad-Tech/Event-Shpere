@@ -14,6 +14,7 @@ use App\Models\EventTeam;
 use App\Models\EventTeamMember;
 use App\Models\User;
 use App\Models\UserBadge;
+use App\Services\CertificateService;
 use App\Services\EventDayService;
 use App\Services\EventLocationService;
 use App\Services\EventScheduleService;
@@ -131,6 +132,7 @@ class ParticipantDashboard extends Component
         QuestService $questService,
         EventScheduleService $schedule,
         ProfileChecklistService $profileChecklist,
+        CertificateService $certificateService,
     ): View {
         /** @var Collection<int, EventRegistration> $registrations */
         $registrations = EventRegistration::query()
@@ -173,10 +175,19 @@ class ParticipantDashboard extends Component
 
         $certificates = Certificate::query()
             ->whereHas('registration', fn ($query) => $query->where('user_id', $this->user->id))
-            ->with(['registration.event'])
+            ->with(['registration.event.society'])
             ->orderByDesc('issued_at')
             ->limit(6)
             ->get();
+
+        $urlCertificates = $certificates
+            ->merge($registrations->pluck('certificate')->filter())
+            ->unique('id')
+            ->values();
+
+        $linkedinUrls = $urlCertificates->mapWithKeys(
+            fn (Certificate $certificate): array => [$certificate->id => $certificateService->linkedinUrl($certificate)],
+        );
 
         return view('livewire.dashboard.participant-dashboard', [
             'registrations' => $registrations,
@@ -188,6 +199,7 @@ class ParticipantDashboard extends Component
             'streak' => $gamificationService->streakFor($this->user),
             'questBoard' => $questService->boardFor($this->user),
             'certificates' => $certificates,
+            'linkedinUrls' => $linkedinUrls,
             'nextPass' => $nextPass,
             'heroCountdownSeconds' => $nextPass?->event === null ? 0 : $schedule->secondsUntilStart($nextPass->event),
             'heroCountdownStatus' => $nextPass?->event === null ? null : $schedule->status($nextPass->event),

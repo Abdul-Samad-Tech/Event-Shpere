@@ -67,6 +67,16 @@ class CreateEventForm extends Component
 
     public string $assistantError = '';
 
+    public string $copilotTagline = '';
+
+    public string $copilotWhatsapp = '';
+
+    public string $copilotHashtags = '';
+
+    public string $copilotDescriptionUrdu = '';
+
+    public bool $copilotGenerated = false;
+
     /**
      * @var list<array<string, mixed>>
      */
@@ -207,6 +217,71 @@ class CreateEventForm extends Component
         } catch (AiRateLimitedException $exception) {
             $this->assistantError = $exception->getMessage();
         }
+    }
+
+    public function assistCopilot(AiAssistantService $assistant): void
+    {
+        $this->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'event_category_id' => ['required', Rule::exists('event_categories', 'id')],
+        ]);
+
+        $category = EventCategory::query()->find((int) $this->event_category_id);
+
+        if ($category === null) {
+            return;
+        }
+
+        $society = $this->society_id === ''
+            ? ''
+            : (string) (Society::query()->find((int) $this->society_id)?->name ?? '');
+
+        $this->assistantError = '';
+        $this->assistantNotice = '';
+
+        $when = '';
+
+        if ($this->start_at !== '') {
+            try {
+                $when = Carbon::parse($this->start_at)->format('M j, Y g:i A');
+            } catch (\Throwable) {
+                $when = '';
+            }
+        }
+
+        try {
+            $copilot = $assistant->generateCopilot(
+                $this->title,
+                $category->name,
+                $society,
+                $when,
+                $this->venue,
+            );
+        } catch (AiRateLimitedException $exception) {
+            $this->assistantError = $exception->getMessage();
+
+            return;
+        }
+
+        if ($copilot === null) {
+            $this->assistantError = AiConstant::MESSAGE_COPILOT_EMPTY;
+
+            return;
+        }
+
+        if ($copilot->description !== '') {
+            $this->description = $copilot->description;
+        }
+
+        $this->copilotTagline = $copilot->tagline;
+        $this->copilotWhatsapp = $copilot->whatsappCaption;
+        $this->copilotHashtags = implode(' ', array_map(
+            fn (string $tag): string => '#'.$tag,
+            $copilot->hashtags,
+        ));
+        $this->copilotDescriptionUrdu = $copilot->descriptionUrdu;
+        $this->copilotGenerated = true;
+        $this->assistantNotice = AiConstant::LABEL_COPILOT_READY;
     }
 
     public function applySuggestedCapacity(int $value): void

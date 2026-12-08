@@ -16,6 +16,7 @@ class LocalAiProvider implements AiProvider
             AiConstant::PURPOSE_SENTIMENT => $this->sentiment($prompt->input),
             AiConstant::PURPOSE_FAQ => $this->faq($prompt->input),
             AiConstant::PURPOSE_SEARCH => $this->searchParse($prompt->input),
+            AiConstant::PURPOSE_COPILOT => $this->copilot($prompt->input),
             default => AiConstant::MESSAGE_UNAVAILABLE,
         };
     }
@@ -161,6 +162,50 @@ class LocalAiProvider implements AiProvider
         ));
 
         $result['keyword'] = implode(' ', $words);
+
+        return (string) json_encode($result, JSON_UNESCAPED_UNICODE);
+    }
+
+    private function copilot(string $input): string
+    {
+        $title = $this->value($input, 'Title');
+        $category = $this->value($input, 'Category');
+        $society = $this->value($input, 'Society');
+        $when = $this->value($input, 'When');
+        $venue = $this->value($input, 'Venue');
+
+        if ($title === '') {
+            return AiConstant::MESSAGE_UNAVAILABLE;
+        }
+
+        $kind = $category !== '' ? $category : 'campus';
+        $host = $society !== '' ? $society : 'the campus community';
+
+        $description = $title.' is a '.$kind.' event hosted by '.$host.'. '
+            .'Join fellow students for a focused session built around '.$title.'.'
+            .($when !== '' ? ' It runs '.$when.'.' : '')
+            .($venue !== '' ? ' Meet at '.$venue.'.' : '');
+
+        $words = preg_split('/\s+/', mb_strtolower($title)) ?: [];
+        $stopwords = ['a', 'an', 'the', 'and', 'of', 'for', 'on', 'in', 'at', 'to', 'with'];
+        $slugWords = array_values(array_filter(
+            $words,
+            fn (string $word): bool => $word !== '' && ! in_array($word, $stopwords, true),
+        ));
+        $slug = implode('', array_map(
+            fn (string $word): string => mb_substr($word, 0, 1),
+            array_slice($slugWords, 0, 2),
+        ));
+        $slug = $slug !== '' ? $slug : 'event';
+        $categoryTag = $category !== '' ? mb_strtolower(str_replace(' ', '', $category)) : 'campus';
+
+        $result = [
+            'tagline' => mb_substr($title.' — a '.$kind.' event you will not want to miss', 0, AiConstant::COPILOT_TAGLINE_LIMIT),
+            'description' => $description,
+            'whatsapp_caption' => 'Join me at '.$title.'. '.$when.' '.$venue.'. Details: '.$host.'.',
+            'hashtags' => [$categoryTag, 'campusevents', 'students', $slug, 'eventsphere'],
+            'description_urdu' => $title.' ایک کیمپس '.$kind.' ایونٹ ہے جو '.$host.' کی میزبانی میں منعقد ہو رہا ہے۔ '.$when.' '.($venue !== '' ? $venue.' میں۔' : ''),
+        ];
 
         return (string) json_encode($result, JSON_UNESCAPED_UNICODE);
     }

@@ -11,6 +11,7 @@ use App\Models\Feedback;
 use App\Services\Ai\LocalAiProvider;
 use App\Support\DisplayTime;
 use App\Types\AiPrompt;
+use App\Types\EventCopilot;
 use App\Types\FeedbackSentiment;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Cache;
@@ -172,6 +173,97 @@ class AiAssistantService
         }
 
         return $out;
+    }
+
+    /**
+     * Draft structured marketing copy for an event. Returns null when the
+     * provider output cannot be trusted; AiRateLimitedException propagates.
+     */
+    public function generateCopilot(
+        string $title,
+        string $category,
+        string $society = '',
+        string $when = '',
+        string $venue = '',
+    ): ?EventCopilot {
+        $input = implode("\n", array_filter([
+            'Title: '.$this->plain($title, AiConstant::PROMPT_TITLE_LIMIT),
+            'Category: '.$this->plain($category, AiConstant::PROMPT_CATEGORY_LIMIT),
+            'Society: '.$this->plain($society, AiConstant::PROMPT_CATEGORY_LIMIT),
+            'When: '.$this->plain($when, 80),
+            'Venue: '.$this->plain($venue, 120),
+        ], fn (string $line): bool => ! str_ends_with($line, ': ')));
+
+        $raw = $this->complete(new AiPrompt(
+            AiConstant::PURPOSE_COPILOT,
+            AiConstant::INSTRUCTION_COPILOT,
+            $input,
+        ));
+
+        return $this->decodeCopilot($raw);
+    }
+
+    private function decodeCopilot(string $raw): ?EventCopilot
+    {
+        if ($raw === AiConstant::MESSAGE_UNAVAILABLE) {
+            return null;
+        }
+
+        $raw = trim($raw);
+
+        if (preg_match('/```(?:json)?\s*(.*?)```/s', $raw, $matches) === 1) {
+            $raw = trim($matches[1]);
+        }
+
+        $data = json_decode($raw, true);
+
+        if (! is_array($data)) {
+            return null;
+        }
+
+        $string = function (string $key, int $limit) use ($data): string {
+            return isset($data[$key]) && is_string($data[$key])
+                ? $this->plain($data[$key], $limit)
+                : '';
+        };
+
+        $tagline = $string('tagline', AiConstant::COPILOT_TAGLINE_LIMIT);
+        $description = $string('description', AiConstant::COPILOT_FIELD_LIMIT);
+        $whatsapp = $string('whatsapp_caption', AiConstant::COPILOT_FIELD_LIMIT);
+        $urdu = $string('description_urdu', AiConstant::COPILOT_FIELD_LIMIT);
+
+        $hashtags = [];
+
+        if (isset($data['hashtags']) && is_array($data['hashtags'])) {
+            foreach ($data['hashtags'] as $tag) {
+                if (! is_string($tag)) {
+                    continue;
+                }
+
+                $clean = $this->plain($tag, AiConstant::COPILOT_HASHTAG_LIMIT);
+                $clean = ltrim($clean, '#');
+
+                if ($clean !== '') {
+                    $hashtags[] = $clean;
+                }
+
+                if (count($hashtags) >= AiConstant::COPILOT_HASHTAGS_MAX) {
+                    break;
+                }
+            }
+        }
+
+        if ($tagline === '' && $description === '' && $whatsapp === '' && $urdu === '' && $hashtags === []) {
+            return null;
+        }
+
+        return new EventCopilot(
+            tagline: $tagline,
+            description: $description,
+            whatsappCaption: $whatsapp,
+            hashtags: $hashtags,
+            descriptionUrdu: $urdu,
+        );
     }
 
     private function complete(AiPrompt $prompt): string

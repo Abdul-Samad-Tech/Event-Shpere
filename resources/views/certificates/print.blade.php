@@ -177,6 +177,7 @@
     <div class="toolbar">
         <a class="btn btn-ghost" href="{{ url()->previous() }}">Back</a>
         <a class="btn btn-teal" href="{{ route(\App\Constants\RouteConstant::CERTIFICATES_DOWNLOAD, $certificate) }}">Download PDF</a>
+        <a class="btn btn-ghost" href="{{ $linkedinUrl }}" target="_blank" rel="noopener">{{ __('Add to LinkedIn') }}</a>
         <button class="btn btn-coral" type="button" onclick="window.print()">Print certificate</button>
     </div>
 

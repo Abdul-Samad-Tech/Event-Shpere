@@ -31,10 +31,48 @@
             @error('society_id') <p class="text-sm font-medium text-coral-600">{{ $message }}</p> @enderror
         </div>
         <div class="es-field">
-            <label class="es-label" for="edit-description">Description</label>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="es-label mb-0" for="edit-description">Description</label>
+                <button
+                    type="button"
+                    class="es-btn es-btn-outline py-1.5 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral-500"
+                    wire:click="assistCopilot"
+                    wire:loading.attr="disabled"
+                    wire:target="assistCopilot"
+                >
+                    <span wire:loading.remove wire:target="assistCopilot">{{ \App\Constants\AiConstant::LABEL_AI_ASSIST }}</span>
+                    <span wire:loading wire:target="assistCopilot">{{ \App\Constants\AiConstant::LABEL_COPILOT_WORKING }}</span>
+                </button>
+            </div>
             <textarea id="edit-description" wire:model="description" rows="5" class="es-control"></textarea>
             @error('description') <p class="text-sm font-medium text-coral-600">{{ $message }}</p> @enderror
+            @if ($assistantError !== '')
+                <p class="text-sm font-medium text-coral-600" role="status">{{ $assistantError }}</p>
+            @endif
+            @if ($assistantNotice !== '')
+                <p class="text-sm text-teal-700 dark:text-teal-300" role="status">{{ $assistantNotice }}</p>
+            @endif
         </div>
+        @if ($copilotGenerated)
+            <div class="es-field rounded-xl border border-teal-800/15 bg-teal-50/60 p-4 dark:border-teal-300/15 dark:bg-teal-950/30">
+                <div class="es-field">
+                    <label class="es-label" for="edit-copilot-tagline">{{ \App\Constants\AiConstant::LABEL_TAGLINE }}</label>
+                    <input id="edit-copilot-tagline" type="text" wire:model="copilotTagline" maxlength="80" class="es-control" dir="ltr">
+                </div>
+                <div class="es-field">
+                    <label class="es-label" for="edit-copilot-whatsapp">{{ \App\Constants\AiConstant::LABEL_WHATSAPP_CAPTION }}</label>
+                    <textarea id="edit-copilot-whatsapp" wire:model="copilotWhatsapp" rows="2" class="es-control" dir="ltr"></textarea>
+                </div>
+                <div class="es-field">
+                    <label class="es-label" for="edit-copilot-hashtags">{{ \App\Constants\AiConstant::LABEL_HASHTAGS }}</label>
+                    <input id="edit-copilot-hashtags" type="text" wire:model="copilotHashtags" class="es-control" dir="ltr">
+                </div>
+                <div class="es-field">
+                    <label class="es-label" for="edit-copilot-urdu">{{ \App\Constants\AiConstant::LABEL_DESCRIPTION_URDU }}</label>
+                    <textarea id="edit-copilot-urdu" wire:model="copilotDescriptionUrdu" rows="3" class="es-control" dir="rtl"></textarea>
+                </div>
+            </div>
+        @endif
         <div class="es-field">
             <label class="es-label" for="edit-venue">{{ \App\Constants\EventLocationConstant::LABEL_VENUE }}</label>
             <input

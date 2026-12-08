@@ -104,6 +104,8 @@ final class DashboardConstant
 
     public const LABEL_PRINT = 'Print';
 
+    public const LABEL_LINKEDIN = 'Add to LinkedIn';
+
     public const LABEL_RESPONSES = 'responses';
 
     public const LABEL_KICKER_CAMPUS = 'Your campus';

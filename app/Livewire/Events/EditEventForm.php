@@ -2,14 +2,17 @@
 
 namespace App\Livewire\Events;
 
+use App\Constants\AiConstant;
 use App\Constants\AppConstant;
 use App\Constants\EventLocationConstant;
 use App\Constants\RoleConstant;
 use App\Constants\RouteConstant;
 use App\Constants\SessionConstant;
+use App\Exceptions\AiRateLimitedException;
 use App\Models\Event;
 use App\Models\EventCategory;
 use App\Models\Society;
+use App\Services\AiAssistantService;
 use App\Services\EventLocationService;
 use App\Services\SessionScheduleService;
 use App\Services\TeamService;
@@ -57,6 +60,20 @@ class EditEventForm extends Component
     public string $team_deadline_at = '';
 
     public mixed $coverImage = null;
+
+    public string $assistantNotice = '';
+
+    public string $assistantError = '';
+
+    public string $copilotTagline = '';
+
+    public string $copilotWhatsapp = '';
+
+    public string $copilotHashtags = '';
+
+    public string $copilotDescriptionUrdu = '';
+
+    public bool $copilotGenerated = false;
 
     /**
      * @var list<array<string, mixed>>
@@ -205,6 +222,71 @@ class EditEventForm extends Component
         $this->persistMedia();
 
         $this->redirectRoute(RouteConstant::EVENTS_SHOW, $this->event, navigate: true);
+    }
+
+    public function assistCopilot(AiAssistantService $assistant): void
+    {
+        $this->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'event_category_id' => ['required', Rule::exists('event_categories', 'id')],
+        ]);
+
+        $category = EventCategory::query()->find((int) $this->event_category_id);
+
+        if ($category === null) {
+            return;
+        }
+
+        $society = $this->society_id === ''
+            ? ''
+            : (string) (Society::query()->find((int) $this->society_id)?->name ?? '');
+
+        $when = '';
+
+        if ($this->start_at !== '') {
+            try {
+                $when = Carbon::parse($this->start_at)->format('M j, Y g:i A');
+            } catch (\Throwable) {
+                $when = '';
+            }
+        }
+
+        $this->assistantError = '';
+        $this->assistantNotice = '';
+
+        try {
+            $copilot = $assistant->generateCopilot(
+                $this->title,
+                $category->name,
+                $society,
+                $when,
+                $this->venue,
+            );
+        } catch (AiRateLimitedException $exception) {
+            $this->assistantError = $exception->getMessage();
+
+            return;
+        }
+
+        if ($copilot === null) {
+            $this->assistantError = AiConstant::MESSAGE_COPILOT_EMPTY;
+
+            return;
+        }
+
+        if ($copilot->description !== '') {
+            $this->description = $copilot->description;
+        }
+
+        $this->copilotTagline = $copilot->tagline;
+        $this->copilotWhatsapp = $copilot->whatsappCaption;
+        $this->copilotHashtags = implode(' ', array_map(
+            fn (string $tag): string => '#'.$tag,
+            $copilot->hashtags,
+        ));
+        $this->copilotDescriptionUrdu = $copilot->descriptionUrdu;
+        $this->copilotGenerated = true;
+        $this->assistantNotice = AiConstant::LABEL_COPILOT_READY;
     }
 
     public function render(EventLocationService $eventLocationService): View

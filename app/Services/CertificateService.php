@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Constants\AppConstant;
+use App\Constants\RouteConstant;
 use App\Models\Certificate;
 use App\Models\EventRegistration;
 use App\Notifications\CertificateIssuedNotification;
@@ -85,6 +86,30 @@ class CertificateService
             issuedAtLabel: $issuedAt === null ? '' : $issuedAt->timezone('UTC')->format('F j, Y'),
             verificationCode: (string) $certificate->verification_code,
         );
+    }
+
+    /**
+     * Pre-filled LinkedIn "add certification" URL for this certificate.
+     */
+    public function linkedinUrl(Certificate $certificate): string
+    {
+        $certificate->loadMissing(['registration.event.society']);
+
+        $event = $certificate->registration?->event;
+        $issuer = $event?->society?->name ?: AppConstant::APP_NAME;
+        $issuedAt = $certificate->issued_at ?? Carbon::now('UTC');
+        $verifyUrl = route(RouteConstant::CERTIFICATES_VERIFY, ['code' => $certificate->verification_code]);
+
+        return 'https://www.linkedin.com/profile/add?'.http_build_query([
+            'startTask' => 'CERTIFICATION_NAME',
+            'name' => $event?->title ?? 'Campus event certificate',
+            'organizationName' => $issuer,
+            'issueYear' => $issuedAt->year,
+            'issueMonth' => $issuedAt->month,
+            'certId' => (string) $certificate->verification_code,
+            'certUrl' => $verifyUrl,
+            'description' => 'Issued by '.$issuer.' for participation in '.($event?->title ?? 'a campus event'),
+        ]);
     }
 
     private function normalizeCode(string $code): string

@@ -50,6 +50,7 @@ class CertificateController extends Controller
             'issuedAt' => $certificate->issued_at?->timezone('UTC')->format('F j, Y') ?? '',
             'verificationCode' => $certificate->verification_code,
             'venue' => (string) $certificate->registration?->event?->venue,
+            'linkedinUrl' => $certificateService->linkedinUrl($certificate),
         ]);
     }
 

@@ -47,16 +47,28 @@
             <div class="es-field">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <label class="es-label mb-0" for="create-description">Description</label>
-                    <button
-                        type="button"
-                        class="es-btn es-btn-outline py-1.5 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral-500"
-                        wire:click="draftDescription"
-                        wire:loading.attr="disabled"
-                        wire:target="draftDescription"
-                    >
-                        <span wire:loading.remove wire:target="draftDescription">{{ \App\Constants\AiConstant::LABEL_WRITE_DESCRIPTION }}</span>
-                        <span wire:loading wire:target="draftDescription">{{ \App\Constants\AiConstant::LABEL_WRITING }}</span>
-                    </button>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button
+                            type="button"
+                            class="es-btn es-btn-outline py-1.5 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral-500"
+                            wire:click="draftDescription"
+                            wire:loading.attr="disabled"
+                            wire:target="draftDescription"
+                        >
+                            <span wire:loading.remove wire:target="draftDescription">{{ \App\Constants\AiConstant::LABEL_WRITE_DESCRIPTION }}</span>
+                            <span wire:loading wire:target="draftDescription">{{ \App\Constants\AiConstant::LABEL_WRITING }}</span>
+                        </button>
+                        <button
+                            type="button"
+                            class="es-btn es-btn-outline py-1.5 text-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral-500"
+                            wire:click="assistCopilot"
+                            wire:loading.attr="disabled"
+                            wire:target="assistCopilot"
+                        >
+                            <span wire:loading.remove wire:target="assistCopilot">{{ \App\Constants\AiConstant::LABEL_AI_ASSIST }}</span>
+                            <span wire:loading wire:target="assistCopilot">{{ \App\Constants\AiConstant::LABEL_COPILOT_WORKING }}</span>
+                        </button>
+                    </div>
                 </div>
                 <textarea id="create-description" wire:model="description" rows="5" class="es-control"></textarea>
                 @error('description') <p class="text-sm font-medium text-coral-600">{{ $message }}</p> @enderror
@@ -67,6 +79,26 @@
                     <p class="text-sm text-teal-700 dark:text-teal-300" role="status">{{ $assistantNotice }}</p>
                 @endif
             </div>
+            @if ($copilotGenerated)
+                <div class="es-field rounded-xl border border-teal-800/15 bg-teal-50/60 p-4 dark:border-teal-300/15 dark:bg-teal-950/30">
+                    <div class="es-field">
+                        <label class="es-label" for="copilot-tagline">{{ \App\Constants\AiConstant::LABEL_TAGLINE }}</label>
+                        <input id="copilot-tagline" type="text" wire:model="copilotTagline" maxlength="80" class="es-control" dir="ltr">
+                    </div>
+                    <div class="es-field">
+                        <label class="es-label" for="copilot-whatsapp">{{ \App\Constants\AiConstant::LABEL_WHATSAPP_CAPTION }}</label>
+                        <textarea id="copilot-whatsapp" wire:model="copilotWhatsapp" rows="2" class="es-control" dir="ltr"></textarea>
+                    </div>
+                    <div class="es-field">
+                        <label class="es-label" for="copilot-hashtags">{{ \App\Constants\AiConstant::LABEL_HASHTAGS }}</label>
+                        <input id="copilot-hashtags" type="text" wire:model="copilotHashtags" class="es-control" dir="ltr">
+                    </div>
+                    <div class="es-field">
+                        <label class="es-label" for="copilot-urdu">{{ \App\Constants\AiConstant::LABEL_DESCRIPTION_URDU }}</label>
+                        <textarea id="copilot-urdu" wire:model="copilotDescriptionUrdu" rows="3" class="es-control" dir="rtl"></textarea>
+                    </div>
+                </div>
+            @endif
         @endif
 
         @if ($step === \App\Constants\UiConstant::WIZARD_STEP_SCHEDULE)

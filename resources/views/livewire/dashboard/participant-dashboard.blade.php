@@ -160,6 +160,7 @@
                         <div class="flex flex-wrap gap-2">
                             <a href="{{ route(\App\Constants\RouteConstant::CERTIFICATES_DOWNLOAD, $certificate) }}" class="es-btn es-btn-primary py-1.5 text-xs">{{ __(\App\Constants\DashboardConstant::LABEL_DOWNLOAD) }}</a>
                             <a href="{{ route(\App\Constants\RouteConstant::CERTIFICATES_PRINT, $certificate) }}" target="_blank" rel="noopener" class="es-btn es-btn-outline py-1.5 text-xs">{{ __(\App\Constants\DashboardConstant::LABEL_PRINT) }}</a>
+                            <a href="{{ $linkedinUrls[$certificate->id] ?? '#' }}" target="_blank" rel="noopener" class="es-btn es-btn-outline py-1.5 text-xs">{{ __(\App\Constants\DashboardConstant::LABEL_LINKEDIN) }}</a>
                         </div>
                     </div>
                 @empty
@@ -274,7 +275,10 @@
                             <span class="es-chip">{{ $registration->status->label() }}</span>
                             @if ($registration->certificate)
                                 <a href="{{ route(\App\Constants\RouteConstant::CERTIFICATES_DOWNLOAD, $registration->certificate) }}" class="es-btn es-btn-primary py-1.5 text-xs">{{ __(\App\Constants\DashboardConstant::LABEL_DOWNLOAD_CERTIFICATE) }}</a>
-                                <a href="{{ route(\App\Constants\RouteConstant::CERTIFICATES_PRINT, $registration->certificate) }}" target="_blank" rel="noopener" class="es-btn es-btn-outline py-1.5 text-xs">{{ __(\App\Constants\DashboardConstant::LABEL_PRINT) }}</a>
+                                <a href="{{ route(\App\Constants\RouteConstant::CERTIFICATES_PRINT, $registration->certificate) }}" target="_blank" rel="noopener" class="es-btn es-btn-outline py-1.5 text-xs">{{ __(
+                                    \App\Constants\DashboardConstant::LABEL_PRINT) }}</a>
+                                <a href="{{ $linkedinUrls[$registration->certificate->id] ?? '#' }}" target="_blank" rel="noopener" class="es-btn es-btn-outline py-1.5 text-xs">{{ __(
+                                    \App\Constants\DashboardConstant::LABEL_LINKEDIN) }}</a>
                             @endif
                         </div>
                     </div>
